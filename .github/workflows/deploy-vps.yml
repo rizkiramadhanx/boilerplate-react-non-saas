@@ -1,0 +1,33 @@
+name: Deploy to VPS
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check required secrets
+        run: |
+          if [ -z "${{ secrets.HOST }}" ]; then
+            echo "::error::Secret HOST is missing or empty."
+            echo "Tambahkan di Settings > Secrets and variables > Actions (atau Organization secrets)."
+            echo "Nama harus persis: HOST (huruf besar semua)."
+            exit 1
+          fi
+          if [ -z "${{ secrets.USERNAME }}" ]; then
+            echo "::error::Secret USERNAME is missing or empty."
+            exit 1
+          fi
+          echo "Required secrets are set."
+
+      - name: Deploy to VPS
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          port: ${{ secrets.PORT }}
+          password: ${{ secrets.PASSWORD }}
+          script: cd /home/production/dashboard-gantangan && git pull && sudo docker compose pull && sudo docker compose build && sudo docker compose up -d
