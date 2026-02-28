@@ -39,12 +39,6 @@ const SidebarMenu: SidebarMenuItem[] = [
         path: ROUTES.MasterData.Role.View,
         modules: [MODULE_LIST.MasterData.Role.Read],
       },
-      {
-        title: "Kategori",
-        icon: <MdCategory />,
-        path: ROUTES.MasterData.Category.View,
-        modules: [MODULE_LIST.MasterData.Category.Read],
-      },
     ],
   },
   {

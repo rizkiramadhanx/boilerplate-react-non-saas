@@ -12,12 +12,6 @@ export const MODULE_LIST = {
       Update: "user:update",
       Delete: "user:delete",
     },
-    Category: {
-      Create: "category:create",
-      Read: "category:read",
-      Update: "category:update",
-      Delete: "category:delete",
-    },
   },
   Event: {
     Create: "event:create",

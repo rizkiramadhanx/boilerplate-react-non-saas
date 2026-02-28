@@ -1,6 +1,5 @@
 import DashboardLayout from "@/components/layout/dashboard-layout";
 import ProtectedLayout from "@/components/layout/protected-layout";
-import PageCategory from "@/features/master-data/category/page-category";
 import PageProduct from "@/features/master-data/product/page-product";
 import PageRole from "@/features/master-data/role/page-role";
 import PageUser from "@/features/master-data/user/page-user";
@@ -27,10 +26,6 @@ const MasterDataRoutes: RouteObject[] = [
       {
         path: "role",
         element: <PageRole />,
-      },
-      {
-        path: "category",
-        element: <PageCategory />,
       },
       {
         path: "product",

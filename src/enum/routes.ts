@@ -10,9 +10,6 @@ export const ROUTES = {
     Role: {
       View: "/master-data/role",
     },
-    Category: {
-      View: "/master-data/category",
-    },
   },
   Event: {
     View: "/event",
