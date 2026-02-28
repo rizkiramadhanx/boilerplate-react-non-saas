@@ -14,7 +14,7 @@ type typeDataGetAllLogParams = {
 
 export default function useGetAllLog({
   page = 1,
-  limit = 10,
+  limit = 25,
   keyword = "",
   action = "",
   user_id = "",

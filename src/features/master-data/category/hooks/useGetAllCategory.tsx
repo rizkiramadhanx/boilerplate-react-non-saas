@@ -11,7 +11,7 @@ type typeDataGetAllCategoryParams = {
 
 export default function useGetAllCategory({
   page = 1,
-  limit = 10,
+  limit = 25,
   keyword = "",
 }: typeDataGetAllCategoryParams) {
   return useQuery({

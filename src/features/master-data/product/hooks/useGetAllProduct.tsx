@@ -11,7 +11,7 @@ type typeDataGetAllProductParams = {
 
 export default function useGetAllProduct({
   page = 1,
-  limit = 10,
+  limit = 25,
   keyword = "",
 }: typeDataGetAllProductParams) {
   return useQuery({

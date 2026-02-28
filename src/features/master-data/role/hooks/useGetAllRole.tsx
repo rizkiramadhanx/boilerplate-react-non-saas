@@ -12,7 +12,7 @@ type typeDataGetAllRoleParams = {
 
 export default function useGetAllRole({
   page = 1,
-  limit = 10,
+  limit = 25,
   keyword = "",
 }: typeDataGetAllRoleParams) {
   return useQuery({

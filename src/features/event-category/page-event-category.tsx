@@ -39,7 +39,7 @@ export default function PageEventCategory() {
   const [filter, setFilter] = useState({
     keyword: "",
     page: 1,
-    limit: 10,
+    limit: 25,
     event_id: "" as string,
   });
   const [inputSearch, setInputSearch] = useState("");

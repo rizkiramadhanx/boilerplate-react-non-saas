@@ -12,7 +12,7 @@ type typeDataGetAllEventCategoryParams = {
 
 export default function useGetAllEventCategory({
   page = 1,
-  limit = 10,
+  limit = 25,
   keyword = "",
   event_id,
 }: typeDataGetAllEventCategoryParams) {

@@ -32,7 +32,7 @@ export default function PageLog() {
   const [filter, setFilter] = useState({
     keyword: "",
     page: 1,
-    limit: 10,
+    limit: 25,
     action: "",
     user_id: "",
     status: "",

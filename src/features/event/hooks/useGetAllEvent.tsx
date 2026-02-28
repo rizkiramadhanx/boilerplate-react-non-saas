@@ -11,7 +11,7 @@ type typeDataGetAllEventParams = {
 
 export default function useGetAllEvent({
   page = 1,
-  limit = 10,
+  limit = 25,
   keyword = "",
 }: typeDataGetAllEventParams) {
   return useQuery({

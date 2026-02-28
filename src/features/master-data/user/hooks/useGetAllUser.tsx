@@ -11,7 +11,7 @@ type typeDataGetAllUserParams = {
 
 export default function useGetAllUser({
   page = 1,
-  limit = 10,
+  limit = 25,
   keyword = "",
 }: typeDataGetAllUserParams) {
   return useQuery<typeDataUserListResponse>({

@@ -36,7 +36,7 @@ export default function PageProduct() {
   const [filter, setFilter] = useState({
     keyword: "",
     page: 1,
-    limit: 10,
+    limit: 25,
   });
   const [inputSearch, setInputSearch] = useState("");
 
