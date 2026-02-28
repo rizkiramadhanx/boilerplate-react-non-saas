@@ -30,4 +30,4 @@ jobs:
           username: ${{ secrets.USERNAME }}
           port: ${{ secrets.PORT }}
           password: ${{ secrets.PASSWORD }}
-          script: cd /home/production/dashboard-gantangan && git pull && sudo docker compose pull && sudo docker compose build && sudo docker compose up -d
+          script: cd /home/ubuntu/production/gantangan-service && git pull && sudo docker compose pull && sudo docker compose build && sudo docker compose up -d
