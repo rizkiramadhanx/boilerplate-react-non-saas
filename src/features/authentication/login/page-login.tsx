@@ -42,30 +42,34 @@ export default function Login() {
   const { mutate, isPending } = useMutateLogin();
 
   const onSubmit = (dataForm: LoginSchema) => {
-    console.log(dataForm);
-    mutate(dataForm, {
-      onSuccess: (response) => {
-        console.log(response.data.data);
-        setUser(response.data.data);
-        store.set("token", response.data.data.access_token);
-
-        Notifications.show({
-          title: "Success",
-          message: "Successfully login",
-          color: "green",
-        });
-
-        router(ROUTES.MasterData.User.View, { replace: true });
+    mutate(
+      {
+        email: dataForm.email.trim(),
+        password: dataForm.password,
       },
-      onError: (e) => {
-        console.log(e);
-        Notifications.show({
-          title: "Error",
-          message: "Failed to login",
-          color: "red",
-        });
+      {
+        onSuccess: (response) => {
+          setUser(response.data.data);
+          store.set("token", response.data.data.access_token);
+
+          Notifications.show({
+            title: "Success",
+            message: "Successfully login",
+            color: "green",
+          });
+
+          router(ROUTES.MasterData.User.View, { replace: true });
+        },
+        onError: (e) => {
+          console.log(e);
+          Notifications.show({
+            title: "Error",
+            message: "Failed to login",
+            color: "red",
+          });
+        },
       },
-    });
+    );
   };
 
   return (

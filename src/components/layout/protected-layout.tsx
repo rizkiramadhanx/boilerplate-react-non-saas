@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-const protectedPath = ["/master-data"];
+const protectedPath = ["/master-data", "/event", "/log"];
 export default function ProtectedLayout({
   children,
 }: {
@@ -17,7 +17,7 @@ export default function ProtectedLayout({
 
   useEffect(() => {
     const isProtectedPath = protectedPath.some((path) =>
-      pathname.startsWith(path)
+      pathname.startsWith(path),
     );
 
     if (!token && isProtectedPath) {

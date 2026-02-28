@@ -5,11 +5,13 @@ import ModalAddRegistrationEvent from "@/features/registration-event/components/
 import ModalEditRegistrationEvent from "@/features/registration-event/components/modal-edit-registration-event";
 import useGetAllRegistrationEvent from "@/features/registration-event/hooks/useGetAllRegistrationEvent";
 import useMutateDeleteRegistrationEvent from "@/features/registration-event/hooks/useMutateDeleteRegistrationEvent";
+import { REGISTRATION_EVENT_STATUS_BADGE_COLOR } from "@/features/registration-event/constant";
 import type { typeDataRegistrationEvent } from "@/features/registration-event/type";
 import { REGISTRATION_EVENT_STATUS_LABELS } from "@/features/registration-event/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import dayjs from "@/libs/dayjs";
 import {
+  Badge,
   Box,
   Button,
   Flex,
@@ -183,6 +185,8 @@ export default function PageRegistrationEvent() {
               <Table.Th>Nama</Table.Th>
               <Table.Th>Telepon</Table.Th>
               <Table.Th>Status</Table.Th>
+              <Table.Th>Expired</Table.Th>
+              <Table.Th>Reregister</Table.Th>
               <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
@@ -204,9 +208,31 @@ export default function PageRegistrationEvent() {
                     <Text size="sm">{row.phone}</Text>
                   </Table.Td>
                   <Table.Td>
+                    {row.status ? (
+                      <Badge
+                        color={
+                          REGISTRATION_EVENT_STATUS_BADGE_COLOR[row.status] ?? "gray"
+                        }
+                        variant="light"
+                        size="sm"
+                      >
+                        {REGISTRATION_EVENT_STATUS_LABELS[row.status] ?? row.status}
+                      </Badge>
+                    ) : (
+                      <Text size="sm">-</Text>
+                    )}
+                  </Table.Td>
+                  <Table.Td>
                     <Text size="sm">
-                      {row.status
-                        ? REGISTRATION_EVENT_STATUS_LABELS[row.status] ?? row.status
+                      {row.expired_at
+                        ? dayjs(row.expired_at).format("DD MMM YYYY, HH.mm")
+                        : "-"}
+                    </Text>
+                  </Table.Td>
+                  <Table.Td>
+                    <Text size="sm">
+                      {row.time_reregistration
+                        ? dayjs(row.time_reregistration).format("DD MMM YYYY, HH.mm")
                         : "-"}
                     </Text>
                   </Table.Td>
@@ -245,14 +271,14 @@ export default function PageRegistrationEvent() {
               ))}
             {isSuccess && registrations.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={6} align="center" height={50}>
+                <Table.Td colSpan={8} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={6} align="center" height={50}>
+                <Table.Td colSpan={8} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>

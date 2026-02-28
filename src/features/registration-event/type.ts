@@ -20,7 +20,7 @@ export type typeDataRegistrationEventCategory = {
 
 export type typeDataRegistrationEvent = {
   id: string;
-  event_category_id: string;
+  event_category_id?: string;
   name: string;
   phone: string;
   expired_at: string | null;
