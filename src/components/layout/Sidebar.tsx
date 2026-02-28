@@ -51,7 +51,7 @@ export default function SidebarResponsive() {
   const { isSidebarOpen, isSidebarOpenMobile, toggleSidebarMobile } =
     useNavigationStore();
 
-  const userModules = useUserStore((s) => s.user?.user?.role?.modules);
+  const userModules = useUserStore((s) => s.user?.user?.role?.actions);
 
   const visibleMenu = useMemo(
     () => getVisibleMenu(SidebarMenu, userModules),

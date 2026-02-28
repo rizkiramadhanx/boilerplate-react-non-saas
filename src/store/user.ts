@@ -8,13 +8,14 @@ export type User = {
     id: string;
     name: string;
     email: string;
-    picture: string | null;
+    picture?: string | null;
     role: {
       id: string;
       name: string;
-      modules: string[];
+      /** Permission actions dari backend (digunakan untuk filter menu & akses) */
+      actions: string[];
     };
-    outlet_id: string;
+    outlet_id?: string;
     role_id: string;
   };
 };

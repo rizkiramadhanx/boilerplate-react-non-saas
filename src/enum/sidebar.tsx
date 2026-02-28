@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 import { BiUser } from "react-icons/bi";
 import { FaCog, FaDatabase } from "react-icons/fa";
 import { HiShieldCheck } from "react-icons/hi";
-import { MdCategory } from "react-icons/md";
+import { MdCategory, MdEvent, MdEventNote, MdHowToReg } from "react-icons/md";
 
 export type SidebarMenuChild = {
   title: string;
@@ -45,11 +45,30 @@ const SidebarMenu: SidebarMenuItem[] = [
         path: ROUTES.MasterData.Category.View,
         modules: [MODULE_LIST.MasterData.Category.Read],
       },
+    ],
+  },
+  {
+    title: "Event",
+    icon: <MdEvent />,
+    path: ROUTES.Event.View,
+    children: [
       {
-        title: "Produk",
-        icon: <BiUser />,
-        path: ROUTES.MasterData.Product.View,
-        modules: [MODULE_LIST.MasterData.Product.Read],
+        title: "Event",
+        icon: <MdEventNote />,
+        path: ROUTES.Event.View,
+        modules: [MODULE_LIST.Event.Read],
+      },
+      {
+        title: "Kategori Event",
+        icon: <MdCategory />,
+        path: ROUTES.EventCategory.View,
+        modules: [MODULE_LIST.EventCategory.Read],
+      },
+      {
+        title: "Pendaftaran Event",
+        icon: <MdHowToReg />,
+        path: ROUTES.RegistrationEvent.View,
+        modules: [MODULE_LIST.RegistrationEvent.Read],
       },
     ],
   },

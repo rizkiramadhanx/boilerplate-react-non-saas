@@ -7,9 +7,6 @@ export const ROUTES = {
     User: {
       View: "/master-data/user",
     },
-    Product: {
-      View: "/master-data/product",
-    },
     Role: {
       View: "/master-data/role",
     },
@@ -17,7 +14,15 @@ export const ROUTES = {
       View: "/master-data/category",
     },
   },
-
+  Event: {
+    View: "/event",
+  },
+  EventCategory: {
+    View: "/event/category",
+  },
+  RegistrationEvent: {
+    View: "/event/registration",
+  },
   Menu: {
     ChildMenu: {
       View: "/menu/child-menu",

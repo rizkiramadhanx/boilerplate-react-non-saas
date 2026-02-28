@@ -6,13 +6,13 @@ type TypeDataResponseLogin = {
       id: string;
       name: string;
       email: string;
-      picture: string | null;
+      picture?: string | null;
       role: {
         id: string;
         name: string;
-        modules: string[];
+        actions: string[];
       };
-      outlet_id: string;
+      outlet_id?: string;
       role_id: string;
     };
   };
