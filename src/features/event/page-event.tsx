@@ -1,4 +1,5 @@
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
+import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import ModalAddEvent from "@/features/event/components/modal-add-event";
 import ModalDetailEvent from "@/features/event/components/modal-detail-event";
 import ModalEditEvent from "@/features/event/components/modal-edit-event";
@@ -6,6 +7,7 @@ import useGetAllEvent from "@/features/event/hooks/useGetAllEvent";
 import useMutateDeleteEvent from "@/features/event/hooks/useMutateDeleteEvent";
 import type { typeDataEvent } from "@/features/event/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import dayjs from "@/libs/dayjs";
 import {
   Box,
   Button,
@@ -98,12 +100,7 @@ export default function PageEvent() {
 
   const formatDate = (dateStr: string) => {
     try {
-      const d = new Date(dateStr);
-      return d.toLocaleDateString("id-ID", {
-        day: "numeric",
-        month: "short",
-        year: "numeric",
-      });
+      return dayjs(dateStr).format("DD MMM YYYY");
     } catch {
       return dateStr;
     }
@@ -152,7 +149,7 @@ export default function PageEvent() {
         />
       </Flex>
       <Table.ScrollContainer
-        mt={20}
+        mt={10}
         minWidth={200}
         maxHeight="calc(100vh - 300px)"
       >
@@ -162,6 +159,7 @@ export default function PageEvent() {
               <Table.Th>Nama</Table.Th>
               <Table.Th>Tanggal</Table.Th>
               <Table.Th>Alamat</Table.Th>
+              <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -177,6 +175,13 @@ export default function PageEvent() {
                   <Table.Td>
                     <Text size="sm" lineClamp={2}>
                       {event.address}
+                    </Text>
+                  </Table.Td>
+                  <Table.Td>
+                    <Text size="sm">
+                      {event.created_at
+                        ? dayjs(event.created_at).format("DD MMM YYYY, HH.mm")
+                        : "-"}
                     </Text>
                   </Table.Td>
                   <Table.Td>
@@ -217,14 +222,14 @@ export default function PageEvent() {
               ))}
             {isSuccess && events.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={4} align="center" height={50}>
+                <Table.Td colSpan={5} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={4} align="center" height={50}>
+                <Table.Td colSpan={5} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -232,7 +237,12 @@ export default function PageEvent() {
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <Flex mt={20} justify="end" px={20}>
+      <Flex mt={10} justify="space-between" align="center" px={20} wrap="wrap" gap="sm">
+        <PaginationTotal
+          total={meta?.total ?? 0}
+          page={filter.page}
+          limit={filter.limit}
+        />
         {isSuccess && totalPages > 0 && (
           <Pagination
             color="primary"

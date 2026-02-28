@@ -1,4 +1,5 @@
 import useGetListAction from "@/features/master-data/role/hooks/useGetListAction";
+import useGetRoleDetail from "@/features/master-data/role/hooks/useGetRoleDetail";
 import useMutateEditRole from "@/features/master-data/role/hooks/useMutateEditRole";
 import type { typeDataRole } from "@/features/master-data/role/type";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -59,10 +60,26 @@ export default function ModalEditRole({
 
   const selectedActions = watch("modules");
 
+  const roleId = open && defaultValue?.id ? defaultValue.id : null;
+  const { data: roleDetailData } = useGetRoleDetail(roleId);
   const { data: listActionData, isLoading: isLoadingActions } = useGetListAction();
   const { mutate, isPending: isSubmitting } = useMutateEditRole();
 
   const listActions = listActionData?.data ?? [];
+
+  // Isi form dari role detail (list kadang tidak kirim modules lengkap)
+  useEffect(() => {
+    if (!open || !roleId || !roleDetailData?.data) return;
+    const roleDetail = Array.isArray(roleDetailData.data)
+      ? roleDetailData.data[0]
+      : roleDetailData.data;
+    if (roleDetail) {
+      reset({
+        name: roleDetail.name,
+        modules: roleDetail.modules ?? [],
+      });
+    }
+  }, [open, roleId, roleDetailData, reset]);
 
   const toggleAction = (actionKey: string, checked: boolean) => {
     if (checked) {
@@ -77,16 +94,6 @@ export default function ModalEditRole({
       );
     }
   };
-
-  // Isi default value saat modal dibuka dengan data role yang dipilih
-  useEffect(() => {
-    if (open && defaultValue) {
-      reset({
-        name: defaultValue.name,
-        modules: defaultValue.modules ?? [],
-      });
-    }
-  }, [open, defaultValue, reset]);
 
   const handleFormClose = () => {
     reset();

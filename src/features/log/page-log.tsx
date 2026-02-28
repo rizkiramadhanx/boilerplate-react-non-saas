@@ -1,7 +1,9 @@
+import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import useGetAllUser from "@/features/master-data/user/hooks/useGetAllUser";
 import useGetAllLog from "@/features/log/hooks/useGetAllLog";
 import type { typeDataLog } from "@/features/log/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import dayjs from "@/libs/dayjs";
 import {
   Badge,
   Box,
@@ -69,18 +71,6 @@ export default function PageLog() {
   const logs = dataLog?.data?.data ?? [];
   const meta = dataLog?.data?.meta;
   const totalPages = meta?.total_page ?? 0;
-
-  const formatTimestamp = (iso: string) => {
-    try {
-      const d = new Date(iso);
-      return d.toLocaleString("id-ID", {
-        dateStyle: "short",
-        timeStyle: "medium",
-      });
-    } catch {
-      return iso;
-    }
-  };
 
   return (
     <Box px={20} py={10}>
@@ -151,7 +141,7 @@ export default function PageLog() {
       </Flex>
 
       <Table.ScrollContainer
-        mt={20}
+        mt={10}
         minWidth={200}
         maxHeight="calc(100vh - 300px)"
       >
@@ -171,7 +161,7 @@ export default function PageLog() {
               logs.map((row: typeDataLog) => (
                 <Table.Tr key={row.id}>
                   <Table.Td>
-                    <Text size="sm">{formatTimestamp(row.timestamp)}</Text>
+                    <Text size="sm">{row.timestamp ? dayjs(row.timestamp).format("DD MMM YYYY, HH.mm") : "-"}</Text>
                   </Table.Td>
                   <Table.Td>
                     <Text size="sm">{row.action}</Text>
@@ -215,7 +205,12 @@ export default function PageLog() {
         </Table>
       </Table.ScrollContainer>
 
-      <Flex mt={20} justify="end" px={20}>
+      <Flex mt={10} justify="space-between" align="center" px={20} wrap="wrap" gap="sm">
+        <PaginationTotal
+          total={meta?.total ?? 0}
+          page={filter.page}
+          limit={filter.limit}
+        />
         {isSuccess && totalPages > 0 && (
           <Pagination
             color="primary"

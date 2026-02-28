@@ -1,10 +1,12 @@
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
+import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import ModalAddUser from "@/features/master-data/user/components/modal-add-user";
 import ModalEditUser from "@/features/master-data/user/components/modal-edit-user";
 import useGetAllUser from "@/features/master-data/user/hooks/useGetAllUser";
 import useMutateDeleteUser from "@/features/master-data/user/hooks/useMutateDeleteUser";
 import type { typeDataUser } from "@/features/master-data/user/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import dayjs from "@/libs/dayjs";
 import {
   Box,
   Button,
@@ -141,7 +143,7 @@ export default function PageUser() {
         />
       </Flex>
       <Table.ScrollContainer
-        mt={20}
+        mt={10}
         minWidth={200}
         maxHeight="calc(100vh - 300px)"
       >
@@ -151,6 +153,7 @@ export default function PageUser() {
               <Table.Th>User</Table.Th>
               <Table.Th>Email</Table.Th>
               <Table.Th>Role</Table.Th>
+              <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -176,6 +179,13 @@ export default function PageUser() {
                     ) : (
                       "-"
                     )}
+                  </Table.Td>
+                  <Table.Td>
+                    <Text size="sm">
+                      {user.created_at
+                        ? dayjs(user.created_at).format("DD MMM YYYY, HH.mm")
+                        : "-"}
+                    </Text>
                   </Table.Td>
                   <Table.Td>
                     <Box sx={{ display: "flex", gap: 5 }}>
@@ -205,14 +215,14 @@ export default function PageUser() {
               ))}
             {isSuccess && users.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={4} align="center" height={50}>
+                <Table.Td colSpan={5} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={4} align="center" height={50}>
+                <Table.Td colSpan={5} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -220,7 +230,19 @@ export default function PageUser() {
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <Flex mt={20} justify="end" px={20}>
+      <Flex
+        mt={10}
+        justify="space-between"
+        align="center"
+        px={20}
+        wrap="wrap"
+        gap="sm"
+      >
+        <PaginationTotal
+          total={meta?.total ?? 0}
+          page={filter.page}
+          limit={filter.limit}
+        />
         {isSuccess && totalPages > 0 && (
           <Pagination
             color="primary"

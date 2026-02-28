@@ -1,10 +1,12 @@
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
+import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import ModalAddCategory from "@/features/master-data/category/components/modal-add-category";
 import ModalEditCategory from "@/features/master-data/category/components/modal-edit-category";
 import useGetAllCategory from "@/features/master-data/category/hooks/useGetAllCategory";
 import useMutateDeleteCategory from "@/features/master-data/category/hooks/useMutateDeleteCategory";
 import type { typeDataCategory } from "@/features/master-data/category/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import dayjs from "@/libs/dayjs";
 import {
   Box,
   Button,
@@ -138,7 +140,7 @@ export default function PageCategory() {
         />
       </Flex>
       <Table.ScrollContainer
-        mt={20}
+        mt={10}
         minWidth={200}
         maxHeight="calc(100vh - 300px)"
       >
@@ -146,6 +148,7 @@ export default function PageCategory() {
           <Table.Thead>
             <Table.Tr>
               <Table.Th>Nama</Table.Th>
+              <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -155,6 +158,9 @@ export default function PageCategory() {
               categories.map((category: typeDataCategory) => (
                 <Table.Tr key={category.id}>
                   <Table.Td>{category.name}</Table.Td>
+                  <Table.Td>
+                    <Text size="sm">{category.created_at ? dayjs(category.created_at).format("DD MMM YYYY, HH.mm") : "-"}</Text>
+                  </Table.Td>
                   <Table.Td>
                     <Box sx={{ display: "flex", gap: 5 }}>
                       <Button
@@ -183,14 +189,14 @@ export default function PageCategory() {
               ))}
             {isSuccess && categories.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={2} align="center" height={50}>
+                <Table.Td colSpan={3} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={2} align="center" height={50}>
+                <Table.Td colSpan={3} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -198,7 +204,12 @@ export default function PageCategory() {
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <Flex mt={20} justify="end" px={20}>
+      <Flex mt={10} justify="space-between" align="center" px={20} wrap="wrap" gap="sm">
+        <PaginationTotal
+          total={meta?.total ?? 0}
+          page={filter.page}
+          limit={filter.limit}
+        />
         {isSuccess && totalPages > 0 && (
           <Pagination
             color="primary"

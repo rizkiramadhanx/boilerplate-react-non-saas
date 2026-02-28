@@ -1,10 +1,12 @@
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
+import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import ModalAddProduct from "@/features/master-data/product/components/modal-add-product";
 import ModalEditProduct from "@/features/master-data/product/components/modal-edit-product";
 import useGetAllProduct from "@/features/master-data/product/hooks/useGetAllProduct";
 import useMutateDeleteProduct from "@/features/master-data/product/hooks/useMutateDeleteProduct";
 import type { typeDataProduct } from "@/features/master-data/product/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import dayjs from "@/libs/dayjs";
 import {
   Box,
   Button,
@@ -145,7 +147,7 @@ export default function PageProduct() {
         />
       </Flex>
       <Table.ScrollContainer
-        mt={20}
+        mt={10}
         minWidth={200}
         maxHeight="calc(100vh - 300px)"
       >
@@ -158,6 +160,7 @@ export default function PageProduct() {
               <Table.Th>Harga</Table.Th>
               <Table.Th>Stok</Table.Th>
               <Table.Th>Status</Table.Th>
+              <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -172,6 +175,9 @@ export default function PageProduct() {
                   <Table.Td>Rp {formatRupiah(product.price)}</Table.Td>
                   <Table.Td>{product.stock}</Table.Td>
                   <Table.Td>{product.is_active ? "Aktif" : "Nonaktif"}</Table.Td>
+                  <Table.Td>
+                    <Text size="sm">{product.created_at ? dayjs(product.created_at).format("DD MMM YYYY, HH.mm") : "-"}</Text>
+                  </Table.Td>
                   <Table.Td>
                     <Box sx={{ display: "flex", gap: 5 }}>
                       <Button
@@ -200,14 +206,14 @@ export default function PageProduct() {
               ))}
             {isSuccess && products.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={7} align="center" height={50}>
+                <Table.Td colSpan={8} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={7} align="center" height={50}>
+                <Table.Td colSpan={8} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -215,7 +221,12 @@ export default function PageProduct() {
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <Flex mt={20} justify="end" px={20}>
+      <Flex mt={10} justify="space-between" align="center" px={20} wrap="wrap" gap="sm">
+        <PaginationTotal
+          total={meta?.total ?? 0}
+          page={filter.page}
+          limit={filter.limit}
+        />
         {isSuccess && totalPages > 0 && (
           <Pagination
             color="primary"

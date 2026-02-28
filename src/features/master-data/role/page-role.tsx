@@ -1,10 +1,12 @@
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
+import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import ModalAddRole from "@/features/master-data/role/components/modal-add-role";
 import ModalEditRole from "@/features/master-data/role/components/modal-edit-role";
 import useGetAllRole from "@/features/master-data/role/hooks/useGetAllRole";
 import useMutateDeleteRole from "@/features/master-data/role/hooks/useMutateDeleteRole";
 import type { typeDataRole } from "@/features/master-data/role/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import dayjs from "@/libs/dayjs";
 import {
   Box,
   Button,
@@ -44,7 +46,7 @@ export default function PageRole() {
 
   const onSuccessAdd = () => {
     setOpenAdd(false);
-    refetch();
+    refetch(); 
     notifications.show({
       title: "Sukses",
       message: "Role berhasil ditambahkan",
@@ -136,7 +138,7 @@ export default function PageRole() {
         />
       </Flex>
       <Table.ScrollContainer
-        mt={20}
+        mt={10}
         minWidth={200}
         maxHeight="calc(100vh - 300px)"
       >
@@ -144,6 +146,7 @@ export default function PageRole() {
           <Table.Thead>
             <Table.Tr>
               <Table.Th>Nama</Table.Th>
+              <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -153,6 +156,9 @@ export default function PageRole() {
               roles.map((role: typeDataRole) => (
                 <Table.Tr key={role.id}>
                   <Table.Td>{role.name}</Table.Td>
+                  <Table.Td>
+                    <Text size="sm">{role.created_at ? dayjs(role.created_at).format("DD MMM YYYY, HH.mm") : "-"}</Text>
+                  </Table.Td>
                   <Table.Td>
                     <Box sx={{ display: "flex", gap: 5 }}>
                       <Button
@@ -181,14 +187,14 @@ export default function PageRole() {
               ))}
             {isSuccess && roles.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={2} align="center" height={50}>
+                <Table.Td colSpan={3} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={2} align="center" height={50}>
+                <Table.Td colSpan={3} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -196,7 +202,12 @@ export default function PageRole() {
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <Flex mt={20} justify="end" px={20}>
+      <Flex mt={10} justify="space-between" align="center" px={20} wrap="wrap" gap="sm">
+        <PaginationTotal
+          total={metadata?.total ?? 0}
+          page={filter.page}
+          limit={filter.limit}
+        />
         {isSuccess && totalPages > 0 && (
           <Pagination
             color="primary"

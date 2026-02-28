@@ -1,4 +1,5 @@
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
+import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import useGetAllEvent from "@/features/event/hooks/useGetAllEvent";
 import ModalAddEventCategory from "@/features/event-category/components/modal-add-event-category";
 import ModalDetailEventCategory from "@/features/event-category/components/modal-detail-event-category";
@@ -7,6 +8,7 @@ import useGetAllEventCategory from "@/features/event-category/hooks/useGetAllEve
 import useMutateDeleteEventCategory from "@/features/event-category/hooks/useMutateDeleteEventCategory";
 import type { typeDataEventCategory } from "@/features/event-category/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
+import dayjs from "@/libs/dayjs";
 import {
   Box,
   Button,
@@ -170,7 +172,7 @@ export default function PageEventCategory() {
         </Group>
       </Flex>
       <Table.ScrollContainer
-        mt={20}
+        mt={10}
         minWidth={200}
         maxHeight="calc(100vh - 300px)"
       >
@@ -181,6 +183,7 @@ export default function PageEventCategory() {
               <Table.Th>Nama Kategori</Table.Th>
               <Table.Th>Harga</Table.Th>
               <Table.Th>Maks. Peserta</Table.Th>
+              <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
           </Table.Thead>
@@ -200,6 +203,9 @@ export default function PageEventCategory() {
                   </Table.Td>
                   <Table.Td>
                     <Text size="sm">{row.max_participant ?? "-"}</Text>
+                  </Table.Td>
+                  <Table.Td>
+                    <Text size="sm">{row.created_at ? dayjs(row.created_at).format("DD MMM YYYY, HH.mm") : "-"}</Text>
                   </Table.Td>
                   <Table.Td>
                     <Box sx={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
@@ -239,14 +245,14 @@ export default function PageEventCategory() {
               ))}
             {isSuccess && categories.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={5} align="center" height={50}>
+                <Table.Td colSpan={6} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={5} align="center" height={50}>
+                <Table.Td colSpan={6} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -254,7 +260,12 @@ export default function PageEventCategory() {
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <Flex mt={20} justify="end" px={20}>
+      <Flex mt={10} justify="space-between" align="center" px={20} wrap="wrap" gap="sm">
+        <PaginationTotal
+          total={meta?.total ?? 0}
+          page={filter.page}
+          limit={filter.limit}
+        />
         {isSuccess && totalPages > 0 && (
           <Pagination
             color="primary"
