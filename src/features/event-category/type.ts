@@ -5,10 +5,10 @@ export type typeDataEventCategoryEvent = {
 
 export type typeDataEventCategory = {
   id: string;
-  event_id: string;
+  event_id?: string;
   name: string;
   price: number;
-  max_participant: number | null;
+  max_participant?: number | null;
   description: string | null;
   created_at: string;
   updated_at: string;

@@ -248,6 +248,7 @@ export default function PageUser() {
             color="primary"
             value={filter.page}
             total={totalPages}
+            siblings={4}
             onChange={(e) => setFilter((prev) => ({ ...prev, page: e }))}
           />
         )}

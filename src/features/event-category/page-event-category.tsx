@@ -299,6 +299,7 @@ export default function PageEventCategory() {
         }}
         onSuccess={onSuccessEdit}
         defaultValue={categoryToEdit}
+        events={events}
       />
 
       <ModalDeleteConfirmation

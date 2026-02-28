@@ -7,7 +7,7 @@ import type {
   typeDataEventCategory,
   typeDataUpdateEventCategoryPayload,
 } from "@/features/event-category/type";
-import type { typeDataEventListResponse } from "@/features/event/type";
+import type { typeDataEvent, typeDataEventListResponse } from "@/features/event/type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
@@ -60,11 +60,13 @@ export default function ModalEditEventCategory({
   onClose,
   onSuccess,
   defaultValue,
+  events = [],
 }: {
   open: boolean;
   onClose: () => void;
   onSuccess: () => void;
   defaultValue: typeDataEventCategory | null;
+  events?: typeDataEvent[];
 }) {
   const {
     handleSubmit,
@@ -87,22 +89,31 @@ export default function ModalEditEventCategory({
 
   const { mutate, isPending: isSubmitting } = useMutateEditEventCategory();
 
+  const resolvedEventId = defaultValue?.event?.id ?? defaultValue?.event_id ?? "";
+
+  const getEventLabel = (eventId: string) =>
+    defaultValue?.event?.name ??
+    events.find((e) => e.id === eventId)?.name ??
+    "Event";
+
   useEffect(() => {
     if (open && defaultValue) {
-      reset({
-        eventOption: defaultValue.event_id
+      const eventOption =
+        resolvedEventId
           ? {
-              value: defaultValue.event_id,
-              label: defaultValue.event?.name ?? "Event",
+              value: String(resolvedEventId),
+              label: getEventLabel(resolvedEventId),
             }
-          : null,
+          : null;
+      reset({
+        eventOption,
         name: defaultValue.name,
         price: defaultValue.price ?? 0,
         max_participant: defaultValue.max_participant ?? 0,
         description: defaultValue.description ?? "",
       });
     }
-  }, [open, defaultValue, reset]);
+  }, [open, defaultValue, events, resolvedEventId, reset]);
 
   const handleFormClose = () => {
     reset();
@@ -145,8 +156,19 @@ export default function ModalEditEventCategory({
     );
   };
 
+  const defaultEventOptionForSelect: OptionType[] =
+    open && resolvedEventId
+      ? [
+          {
+            value: String(resolvedEventId),
+            label: getEventLabel(resolvedEventId),
+          },
+        ]
+      : [];
+
   return (
     <Modal
+      key={defaultValue?.id ?? "edit"}
       opened={open}
       onClose={handleFormClose}
       title="Edit Kategori Event"
@@ -181,7 +203,12 @@ export default function ModalEditEventCategory({
                   }}
                   placeholder="Pilih event"
                   isClearable
-                  defaultOptions
+                  defaultOptions={
+                    defaultEventOptionForSelect.length > 0
+                      ? defaultEventOptionForSelect
+                      : true
+                  }
+                  cacheOptions
                   error={errors.eventOption?.message as string | undefined}
                 />
               )}
