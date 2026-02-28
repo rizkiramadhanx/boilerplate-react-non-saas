@@ -6,6 +6,7 @@ import ModalEditRegistrationEvent from "@/features/registration-event/components
 import useGetAllRegistrationEvent from "@/features/registration-event/hooks/useGetAllRegistrationEvent";
 import useMutateDeleteRegistrationEvent from "@/features/registration-event/hooks/useMutateDeleteRegistrationEvent";
 import type { typeDataRegistrationEvent } from "@/features/registration-event/type";
+import { REGISTRATION_EVENT_STATUS_LABELS } from "@/features/registration-event/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import dayjs from "@/libs/dayjs";
 import {
@@ -203,8 +204,10 @@ export default function PageRegistrationEvent() {
                     <Text size="sm">{row.phone}</Text>
                   </Table.Td>
                   <Table.Td>
-                    <Text size="sm" tt="capitalize">
-                      {row.status ?? "-"}
+                    <Text size="sm">
+                      {row.status
+                        ? REGISTRATION_EVENT_STATUS_LABELS[row.status] ?? row.status
+                        : "-"}
                     </Text>
                   </Table.Td>
                   <Table.Td>

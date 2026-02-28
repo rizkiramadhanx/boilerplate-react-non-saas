@@ -1,3 +1,18 @@
+/** Status enum dari API: PENDING | REJECTED | PAID | EXPIRED */
+export const REGISTRATION_EVENT_STATUS = {
+  PENDING: "PENDING",
+  REJECTED: "REJECTED",
+  PAID: "PAID",
+  EXPIRED: "EXPIRED",
+} as const;
+
+export const REGISTRATION_EVENT_STATUS_LABELS: Record<string, string> = {
+  PENDING: "Pending",
+  REJECTED: "Ditolak",
+  PAID: "Lunas",
+  EXPIRED: "Kadaluarsa",
+};
+
 export type typeDataRegistrationEventCategory = {
   id: string;
   name: string;

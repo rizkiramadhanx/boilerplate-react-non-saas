@@ -7,6 +7,10 @@ import type {
   typeDataRegistrationEvent,
   typeDataUpdateRegistrationEventPayload,
 } from "@/features/registration-event/type";
+import {
+  REGISTRATION_EVENT_STATUS,
+  REGISTRATION_EVENT_STATUS_LABELS,
+} from "@/features/registration-event/type";
 import type { typeDataEventCategoryListResponse } from "@/features/event-category/type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
@@ -54,10 +58,17 @@ const schema = z.object({
 
 export type EditRegistrationEventSchema = z.infer<typeof schema>;
 
-const STATUS_OPTIONS = [
-  { value: "pending", label: "Pending" },
-  { value: "paid", label: "Paid" },
-];
+const STATUS_OPTIONS = (
+  [
+    REGISTRATION_EVENT_STATUS.PENDING,
+    REGISTRATION_EVENT_STATUS.REJECTED,
+    REGISTRATION_EVENT_STATUS.PAID,
+    REGISTRATION_EVENT_STATUS.EXPIRED,
+  ] as const
+).map((value) => ({
+  value,
+  label: REGISTRATION_EVENT_STATUS_LABELS[value] ?? value,
+}));
 
 export default function ModalEditRegistrationEvent({
   open,
@@ -86,7 +97,7 @@ export default function ModalEditRegistrationEvent({
       eventCategoryOption: null,
       name: "",
       phone: "",
-      status: "pending",
+      status: REGISTRATION_EVENT_STATUS.PENDING,
     },
   });
 
@@ -112,7 +123,7 @@ export default function ModalEditRegistrationEvent({
         eventCategoryOption,
         name: defaultValue.name,
         phone: defaultValue.phone,
-        status: defaultValue.status ?? "pending",
+        status: defaultValue.status ?? REGISTRATION_EVENT_STATUS.PENDING,
       });
     }
   }, [open, defaultValue, resolvedCategoryId, eventCategories, reset]);
@@ -248,7 +259,7 @@ export default function ModalEditRegistrationEvent({
                 data={STATUS_OPTIONS}
                 value={field.value}
                 onChange={(v) =>
-                  field.onChange(v ?? "pending")
+                  field.onChange(v ?? REGISTRATION_EVENT_STATUS.PENDING)
                 }
                 error={errors.status?.message}
               />
