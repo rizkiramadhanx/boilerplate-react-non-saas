@@ -21,11 +21,11 @@ npm run build
 
 # Step 6: Start the app with PM2 from the dist directory
 echo "Starting the app with PM2 on port 5000..."
-pm2 serve dist 3002 --spa --name "boilerplate-mantine-vite-prod"
+pm2 serve dist 3002 --spa --name "gantangan-wijaya-prod"
 
 # Optional: If you need to restart the PM2 process:
 # echo "Restarting the app with PM2..."
-# pm2 restart "boilerplate-mantine-vite-dev"
+# pm2 restart "gantangan-wijaya-prod"
 
 # Optional: To view all PM2 processes after deployment
 # pm2 list

@@ -13,8 +13,8 @@ RUN npm ci
 COPY . .
 
 # Build argument for env (optional)
-ARG VITE_PUBLIC_APP_ACTION=Boilerplate
-ARG VITE_PUBLIC_APP_NAME="Boilerplate Dashboard Mantine UI"
+ARG VITE_PUBLIC_APP_ACTION=Gantangan Wijaya
+ARG VITE_PUBLIC_APP_NAME="Gantangan Wijaya Dashboard"
 ARG VITE_PUBLIC_NODE_ENV=production
 ARG VITE_PUBLIC_BACKEND_AUTH_URL=https://dummyjson.com
 

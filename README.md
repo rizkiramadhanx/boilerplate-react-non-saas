@@ -1,6 +1,6 @@
-# 🚀 Frontend Boilerplate
+# 🚀 Dashboard Gantangan Wijaya
 
-A frontend boilerplate powered by **Vite**, **React 19**, **Mantine UI 8**, and modern libraries such as **React Hook Form**, **Zustand**, **TanStack Query**, and more. Designed to kickstart frontend projects with clean and efficient architecture.
+Dashboard Gantangan Wijaya - Aplikasi frontend powered by **React 19**, **Vite**, **Mantine UI 8**, dan library modern seperti **React Hook Form**, **Zustand**, **TanStack Query**, dan lainnya.
 
 ---
 
@@ -27,7 +27,7 @@ A frontend boilerplate powered by **Vite**, **React 19**, **Mantine UI 8**, and 
 
 ```bash
 git clone <repository-url>
-cd frontend-boilerplate
+cd dashboard-gantangan
 ```
 
 ### 2. Install dependencies

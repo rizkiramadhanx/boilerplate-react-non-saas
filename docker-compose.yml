@@ -6,8 +6,8 @@ services:
       context: .
       dockerfile: Dockerfile
       args:
-        - VITE_PUBLIC_APP_ACTION=${VITE_PUBLIC_APP_ACTION:-Boilerplate}
-        - VITE_PUBLIC_APP_NAME=${VITE_PUBLIC_APP_NAME:-Boilerplate Dashboard Mantine UI}
+        - VITE_PUBLIC_APP_ACTION=${VITE_PUBLIC_APP_ACTION:-Gantangan Wijaya}
+        - VITE_PUBLIC_APP_NAME=${VITE_PUBLIC_APP_NAME:-Gantangan Wijaya Dashboard}
         - VITE_PUBLIC_NODE_ENV=${VITE_PUBLIC_NODE_ENV:-production}
         - VITE_PUBLIC_BACKEND_AUTH_URL=${VITE_PUBLIC_BACKEND_AUTH_URL:-https://dummyjson.com}
     env_file: .env

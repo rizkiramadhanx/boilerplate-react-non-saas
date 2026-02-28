@@ -1,4 +1,4 @@
-name: Check Vite Build
+name: Check Gantangan Wijaya Build
 
 on:
   pull_request:
