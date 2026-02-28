@@ -31,4 +31,7 @@ export const MODULE_LIST = {
     Update: "registration_event:update",
     Delete: "registration_event:delete",
   },
+  Log: {
+    Read: "log:read",
+  },
 };

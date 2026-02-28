@@ -17,10 +17,10 @@ const customTheme = createTheme({
     Input: {
       styles: () => ({
         input: {
-          borderColor: "orange",
+          borderColor: "green",
 
           "&:focus, &:focus-within": {
-            borderColor: "orange",
+            borderColor: "green",
           },
         },
       }),
@@ -33,10 +33,10 @@ const customTheme = createTheme({
     TextInput: {
       styles: () => ({
         input: {
-          borderColor: "orange",
+          borderColor: "green",
 
           "&:focus, &:focus-within": {
-            borderColor: "orange",
+            borderColor: "green",
           },
         },
       }),
@@ -69,8 +69,8 @@ const customTheme = createTheme({
     ],
     primary: virtualColor({
       name: "primary",
-      dark: "orange",
-      light: "orange",
+      dark: "green",
+      light: "green",
     }),
   },
   fontFamily: "Inter, sans-serif",

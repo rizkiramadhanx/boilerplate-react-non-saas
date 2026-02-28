@@ -4,7 +4,7 @@ import { ReactNode } from "react";
 import { BiUser } from "react-icons/bi";
 import { FaCog, FaDatabase } from "react-icons/fa";
 import { HiShieldCheck } from "react-icons/hi";
-import { MdCategory, MdEvent, MdEventNote, MdHowToReg } from "react-icons/md";
+import { MdCategory, MdEvent, MdEventNote, MdHistory, MdHowToReg } from "react-icons/md";
 
 export type SidebarMenuChild = {
   title: string;
@@ -63,6 +63,19 @@ const SidebarMenu: SidebarMenuItem[] = [
         icon: <MdHowToReg />,
         path: ROUTES.RegistrationEvent.View,
         modules: [MODULE_LIST.RegistrationEvent.Read],
+      },
+    ],
+  },
+  {
+    title: "Log",
+    icon: <MdHistory />,
+    path: ROUTES.Log.View,
+    children: [
+      {
+        title: "Log Aktivitas",
+        icon: <MdHistory />,
+        path: ROUTES.Log.View,
+        modules: [MODULE_LIST.Log.Read],
       },
     ],
   },

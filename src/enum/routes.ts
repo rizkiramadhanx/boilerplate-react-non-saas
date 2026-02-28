@@ -20,6 +20,9 @@ export const ROUTES = {
   RegistrationEvent: {
     View: "/event/registration",
   },
+  Log: {
+    View: "/log",
+  },
   Menu: {
     ChildMenu: {
       View: "/menu/child-menu",
