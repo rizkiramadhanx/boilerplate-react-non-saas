@@ -2,6 +2,7 @@ import DashboardLayout from "@/components/layout/dashboard-layout";
 import ProtectedLayout from "@/components/layout/protected-layout";
 import PageEvent from "@/features/event/page-event";
 import PageEventCategory from "@/features/event-category/page-event-category";
+import PageParticipant from "@/features/participant/page-participant";
 import PageRegistrationEvent from "@/features/registration-event/page-registration-event";
 import { RouteObject } from "react-router";
 
@@ -25,6 +26,10 @@ const EventRoutes: RouteObject[] = [
       {
         path: "registration",
         element: <PageRegistrationEvent />,
+      },
+      {
+        path: "participant",
+        element: <PageParticipant />,
       },
     ],
   },

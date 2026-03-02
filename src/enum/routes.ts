@@ -21,6 +21,9 @@ export const ROUTES = {
   RegistrationEvent: {
     View: "/event/registration",
   },
+  Participant: {
+    View: "/event/participant",
+  },
   Log: {
     View: "/log",
   },

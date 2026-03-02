@@ -23,7 +23,7 @@ const schema = z.object({
     .string()
     .min(1, "Nama role wajib diisi")
     .max(100, "Nama role maksimal 100 karakter"),
-  modules: z.array(z.string()).min(1, "Pilih minimal satu aksi"),
+  actions: z.array(z.string()).min(1, "Pilih minimal satu aksi"),
 });
 
 export type AddRoleSchema = z.infer<typeof schema>;
@@ -49,11 +49,11 @@ export default function ModalAddRole({
     mode: "onChange",
     defaultValues: {
       name: "",
-      modules: [],
+      actions: [],
     },
   });
 
-  const selectedActions = watch("modules");
+  const selectedActions = watch("actions");
 
   const { data: listActionData, isLoading: isLoadingActions } =
     useGetListAction();
@@ -63,12 +63,12 @@ export default function ModalAddRole({
 
   const toggleAction = (actionKey: string, checked: boolean) => {
     if (checked) {
-      setValue("modules", [...selectedActions, actionKey], {
+      setValue("actions", [...selectedActions, actionKey], {
         shouldValidate: true,
       });
     } else {
       setValue(
-        "modules",
+        "actions",
         selectedActions.filter((a) => a !== actionKey),
         { shouldValidate: true },
       );
@@ -84,7 +84,7 @@ export default function ModalAddRole({
     mutate(
       {
         name: dataForm.name,
-        modules: dataForm.modules,
+        actions: dataForm.actions,
       },
       {
         onSuccess: () => {
@@ -164,9 +164,9 @@ export default function ModalAddRole({
               </SimpleGrid>
             </ScrollArea>
           )}
-          {errors.modules?.message && (
+          {errors.actions?.message && (
             <Text size="xs" c="red">
-              {errors.modules.message}
+              {errors.actions.message}
             </Text>
           )}
         </Stack>

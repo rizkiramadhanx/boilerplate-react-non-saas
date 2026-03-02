@@ -26,7 +26,7 @@ const schema = z.object({
     .string()
     .min(1, "Nama role wajib diisi")
     .max(100, "Nama role maksimal 100 karakter"),
-  modules: z.array(z.string()).min(1, "Pilih minimal satu aksi"),
+  actions: z.array(z.string()).min(1, "Pilih minimal satu aksi"),
 });
 
 export type EditRoleSchema = z.infer<typeof schema>;
@@ -54,20 +54,21 @@ export default function ModalEditRole({
     mode: "onChange",
     defaultValues: {
       name: "",
-      modules: [],
+      actions: [],
     },
   });
 
-  const selectedActions = watch("modules");
+  const selectedActions = watch("actions");
 
   const roleId = open && defaultValue?.id ? defaultValue.id : null;
   const { data: roleDetailData } = useGetRoleDetail(roleId);
-  const { data: listActionData, isLoading: isLoadingActions } = useGetListAction();
+  const { data: listActionData, isLoading: isLoadingActions } =
+    useGetListAction();
   const { mutate, isPending: isSubmitting } = useMutateEditRole();
 
   const listActions = listActionData?.data ?? [];
 
-  // Isi form dari role detail (list kadang tidak kirim modules lengkap)
+  // Isi form dari role detail (list kadang tidak kirim actions lengkap)
   useEffect(() => {
     if (!open || !roleId || !roleDetailData?.data) return;
     const roleDetail = Array.isArray(roleDetailData.data)
@@ -76,19 +77,19 @@ export default function ModalEditRole({
     if (roleDetail) {
       reset({
         name: roleDetail.name,
-        modules: roleDetail.modules ?? [],
+        actions: roleDetail.actions ?? [],
       });
     }
   }, [open, roleId, roleDetailData, reset]);
 
   const toggleAction = (actionKey: string, checked: boolean) => {
     if (checked) {
-      setValue("modules", [...selectedActions, actionKey], {
+      setValue("actions", [...selectedActions, actionKey], {
         shouldValidate: true,
       });
     } else {
       setValue(
-        "modules",
+        "actions",
         selectedActions.filter((a) => a !== actionKey),
         { shouldValidate: true },
       );
@@ -107,7 +108,7 @@ export default function ModalEditRole({
         roleId: defaultValue.id,
         payload: {
           name: dataForm.name,
-          modules: dataForm.modules,
+          actions: dataForm.actions,
         },
       },
       {
@@ -128,7 +129,7 @@ export default function ModalEditRole({
             color: "red",
           });
         },
-      }
+      },
     );
   };
 
@@ -193,9 +194,9 @@ export default function ModalEditRole({
               </SimpleGrid>
             </ScrollArea>
           )}
-          {errors.modules?.message && (
+          {errors.actions?.message && (
             <Text size="xs" c="red">
-              {errors.modules.message}
+              {errors.actions.message}
             </Text>
           )}
         </Stack>

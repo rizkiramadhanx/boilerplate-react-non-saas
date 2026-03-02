@@ -34,6 +34,11 @@ export const MODULE_LIST = {
     Update: "registration_event:update",
     Delete: "registration_event:delete",
   },
+  Participant: {
+    Read: "participant:read",
+    Update: "participant:update",
+    Delete: "participant:delete",
+  },
   Log: {
     Read: "log:read",
   },

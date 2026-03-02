@@ -2,7 +2,7 @@ export type typeDataRole = {
   id: string;
   name: string;
   is_admin: boolean;
-  modules: string[];
+  actions: string[];
   outlet_id: string;
   created_at: string;
   updated_at: string;
@@ -15,10 +15,10 @@ export type typeDataRoleListActionItem = {
 
 export type typeDataCreateRolePayload = {
   name: string;
-  modules: string[];
+  actions: string[];
 };
 
 export type typeDataUpdateRolePayload = {
   name?: string;
-  modules?: string[];
+  actions?: string[];
 };

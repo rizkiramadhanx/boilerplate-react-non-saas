@@ -292,11 +292,13 @@ export default function PageRegistrationEvent() {
                   <Table.Td>
                     {row.status ? (
                       <Badge
+                        miw={"80"}
                         color={
                           REGISTRATION_EVENT_STATUS_BADGE_COLOR[row.status] ??
                           "gray"
                         }
                         variant="light"
+                        style={{ textTransform: "capitalize" }}
                         size="sm"
                       >
                         {REGISTRATION_EVENT_STATUS_LABELS[row.status] ??
