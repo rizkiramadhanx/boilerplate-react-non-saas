@@ -20,6 +20,7 @@ import {
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import dayjs from "@/libs/dayjs";
 import { axiosInstanceAPI } from "@/libs/axios";
+import useFilterEventStore from "@/store/filter-event";
 import {
   Badge,
   Box,
@@ -72,18 +73,37 @@ const loadEventCategoryOptions = async (
 
 export default function PageRegistrationEvent() {
   const navigate = useNavigate();
+  const {
+    event_id: defaultEventId,
+    event_name: defaultEventName,
+    event_category_id: defaultEventCategoryId,
+    event_category_name: defaultEventCategoryName,
+    setEventId: setStoreEventId,
+    setEventCategoryId: setStoreEventCategoryId,
+  } = useFilterEventStore();
   const [openAdd, setOpenAdd] = useState(false);
   const [filter, setFilter] = useState({
     keyword: "",
     page: 1,
     limit: 25,
-    event_id: "" as string,
-    event_category_id: "" as string,
+    event_id: defaultEventId,
+    event_category_id: defaultEventCategoryId,
   });
   const [inputSearch, setInputSearch] = useState("");
-  const [selectedEvent, setSelectedEvent] = useState<OptionType | null>(null);
+  const [selectedEvent, setSelectedEvent] = useState<OptionType | null>(
+    defaultEventId
+      ? { value: defaultEventId, label: defaultEventName || defaultEventId }
+      : null
+  );
   const [selectedEventCategory, setSelectedEventCategory] =
-    useState<OptionType | null>(null);
+    useState<OptionType | null>(
+      defaultEventCategoryId
+        ? {
+            value: defaultEventCategoryId,
+            label: defaultEventCategoryName || defaultEventCategoryId,
+          }
+        : null
+    );
 
   const { data: categoryListData } = useGetAllEventCategory({
     page: 1,
@@ -214,9 +234,12 @@ export default function PageRegistrationEvent() {
                 const option = val as OptionType | null;
                 setSelectedEvent(option);
                 setSelectedEventCategory(null);
+                const eventId = option?.value ?? "";
+                setStoreEventId(eventId, option?.label ?? "");
+                setStoreEventCategoryId("", "");
                 setFilter((prev) => ({
                   ...prev,
-                  event_id: option?.value ?? "",
+                  event_id: eventId,
                   event_category_id: "",
                   page: 1,
                 }));
@@ -234,9 +257,11 @@ export default function PageRegistrationEvent() {
               onChange={(val) => {
                 const option = val as OptionType | null;
                 setSelectedEventCategory(option);
+                const categoryId = option?.value ?? "";
+                setStoreEventCategoryId(categoryId, option?.label ?? "");
                 setFilter((prev) => ({
                   ...prev,
-                  event_category_id: option?.value ?? "",
+                  event_category_id: categoryId,
                   page: 1,
                 }));
               }}

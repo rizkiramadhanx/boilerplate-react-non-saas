@@ -9,6 +9,7 @@ import useMutateDeleteEventCategory from "@/features/event/event-category/hooks/
 import type { typeDataEventCategory } from "@/features/event/event-category/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import dayjs from "@/libs/dayjs";
+import useFilterEventStore from "@/store/filter-event";
 import {
   Box,
   Button,
@@ -35,12 +36,14 @@ const formatPrice = (value: number) =>
 
 export default function PageEventCategory() {
   const navigate = useNavigate();
+  const { event_id: defaultEventId, setEventId: setStoreEventId } =
+    useFilterEventStore();
   const [openAdd, setOpenAdd] = useState(false);
   const [filter, setFilter] = useState({
     keyword: "",
     page: 1,
     limit: 25,
-    event_id: "" as string,
+    event_id: defaultEventId,
   });
   const [inputSearch, setInputSearch] = useState("");
 
@@ -50,6 +53,13 @@ export default function PageEventCategory() {
     { value: "", label: "Semua Event" },
     ...events.map((e) => ({ value: e.id, label: e.name })),
   ];
+
+  const handleEventFilterChange = (value: string | null) => {
+    const eventId = value ?? "";
+    const selected = events.find((e) => e.id === eventId);
+    setStoreEventId(eventId, selected?.name ?? "");
+    setFilter((prev) => ({ ...prev, event_id: eventId, page: 1 }));
+  };
 
   const {
     data: dataCategory,
@@ -151,9 +161,7 @@ export default function PageEventCategory() {
             placeholder="Filter event"
             data={eventFilterOptions}
             value={filter.event_id || null}
-            onChange={(value) =>
-              setFilter((prev) => ({ ...prev, event_id: value ?? "", page: 1 }))
-            }
+            onChange={handleEventFilterChange}
             clearable
             w={{ base: "100%", sm: 200 }}
           />

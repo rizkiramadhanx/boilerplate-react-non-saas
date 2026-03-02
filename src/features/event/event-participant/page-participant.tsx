@@ -9,6 +9,7 @@ import type {
 } from "@/features/event/event-participant/type";
 import { axiosInstanceAPI } from "@/libs/axios";
 import dayjs from "@/libs/dayjs";
+import useFilterEventStore from "@/store/filter-event";
 import { Box, Button, Group, Table, Text } from "@mantine/core";
 import { Fragment, useState } from "react";
 import { TiArrowBack } from "react-icons/ti";
@@ -31,7 +32,16 @@ const loadEventOptions = async (inputValue: string): Promise<OptionType[]> => {
 
 export default function PageParticipant() {
   const navigate = useNavigate();
-  const [selectedEvent, setSelectedEvent] = useState<OptionType | null>(null);
+  const {
+    event_id: defaultEventId,
+    event_name: defaultEventName,
+    setEventId: setStoreEventId,
+  } = useFilterEventStore();
+  const [selectedEvent, setSelectedEvent] = useState<OptionType | null>(
+    defaultEventId
+      ? { value: defaultEventId, label: defaultEventName || defaultEventId }
+      : null,
+  );
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   const { data, isLoading, isSuccess } = useGetParticipantsByEvent(
@@ -60,16 +70,18 @@ export default function PageParticipant() {
       <Group mb="md" align="flex-end">
         <Box w={{ base: "100%", sm: 320 }}>
           <Text size="sm" fw={500} mb={4} c="dimmed">
-            Pilih Acara
+            Pilih Event
           </Text>
           <ReactAsyncSelect
             loadOptions={loadEventOptions}
             value={selectedEvent}
             onChange={(val) => {
-              setSelectedEvent(val as OptionType | null);
+              const option = val as OptionType | null;
+              setSelectedEvent(option);
+              setStoreEventId(option?.value ?? "", option?.label ?? "");
               setExpandedIndex(null);
             }}
-            placeholder="Pilih acara..."
+            placeholder="Pilih event..."
             isClearable
             defaultOptions
           />
@@ -91,7 +103,7 @@ export default function PageParticipant() {
                 <Table.Th c="inherit">Nama</Table.Th>
                 <Table.Th c="inherit">Nama Burung</Table.Th>
                 <Table.Th c="inherit">Alamat</Table.Th>
-                <Table.Th c="inherit">Posisi</Table.Th>
+                <Table.Th c="inherit">No. Gantangan</Table.Th>
                 <Table.Th c="inherit">Dibuat</Table.Th>
                 <Table.Th c="inherit">Aksi</Table.Th>
               </Table.Tr>
@@ -171,7 +183,7 @@ export default function PageParticipant() {
                           </Table.Td>
                           <Table.Td>
                             <Text size="sm" lineClamp={2}>
-                              {p.position}
+                              {p.position ?? "-"}
                             </Text>
                           </Table.Td>
                           <Table.Td>
