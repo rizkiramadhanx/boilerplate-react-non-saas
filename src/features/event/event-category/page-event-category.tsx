@@ -1,12 +1,12 @@
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
 import PaginationTotal from "@/components/moleculs/PaginationTotal";
 import useGetAllEvent from "@/features/event/hooks/useGetAllEvent";
-import ModalAddEventCategory from "@/features/event-category/components/modal-add-event-category";
-import ModalDetailEventCategory from "@/features/event-category/components/modal-detail-event-category";
-import ModalEditEventCategory from "@/features/event-category/components/modal-edit-event-category";
-import useGetAllEventCategory from "@/features/event-category/hooks/useGetAllEventCategory";
-import useMutateDeleteEventCategory from "@/features/event-category/hooks/useMutateDeleteEventCategory";
-import type { typeDataEventCategory } from "@/features/event-category/type";
+import ModalAddEventCategory from "@/features/event/event-category/components/modal-add-event-category";
+import ModalDetailEventCategory from "@/features/event/event-category/components/modal-detail-event-category";
+import ModalEditEventCategory from "@/features/event/event-category/components/modal-edit-event-category";
+import useGetAllEventCategory from "@/features/event/event-category/hooks/useGetAllEventCategory";
+import useMutateDeleteEventCategory from "@/features/event/event-category/hooks/useMutateDeleteEventCategory";
+import type { typeDataEventCategory } from "@/features/event/event-category/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import dayjs from "@/libs/dayjs";
 import {

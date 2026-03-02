@@ -2,9 +2,9 @@ import ReactAsyncSelect, {
   OptionType,
 } from "@/components/form/ReactAsyncSelect";
 import { axiosInstanceAPI } from "@/libs/axios";
-import useMutateAddRegistrationEvent from "@/features/registration-event/hooks/useMutateAddRegistrationEvent";
-import type { typeDataCreateRegistrationEventPayload } from "@/features/registration-event/type";
-import type { typeDataEventCategoryListResponse } from "@/features/event-category/type";
+import useMutateAddRegistrationEvent from "@/features/event/registration-event/hooks/useMutateAddRegistrationEvent";
+import type { typeDataCreateRegistrationEventPayload } from "@/features/event/registration-event/type";
+import type { typeDataEventCategoryListResponse } from "@/features/event/event-category/type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,

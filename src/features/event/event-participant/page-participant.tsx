@@ -2,11 +2,11 @@ import ReactAsyncSelect, {
   OptionType,
 } from "@/components/form/ReactAsyncSelect";
 import type { typeDataEventListResponse } from "@/features/event/type";
-import useGetParticipantsByEvent from "@/features/participant/hooks/useGetParticipantsByEvent";
+import useGetParticipantsByEvent from "@/features/event/event-participant/hooks/useGetParticipantsByEvent";
 import type {
   Participant,
   ParticipantsByEventGroup,
-} from "@/features/participant/type";
+} from "@/features/event/event-participant/type";
 import { axiosInstanceAPI } from "@/libs/axios";
 import dayjs from "@/libs/dayjs";
 import {

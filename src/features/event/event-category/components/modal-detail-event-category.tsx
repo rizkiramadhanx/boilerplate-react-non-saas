@@ -1,4 +1,4 @@
-import type { typeDataEventCategory } from "@/features/event-category/type";
+import type { typeDataEventCategory } from "@/features/event/event-category/type";
 import { Box, Button, Group, Modal, Stack, Text } from "@mantine/core";
 import { MdOutlineClose } from "react-icons/md";
 

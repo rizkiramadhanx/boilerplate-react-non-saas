@@ -2,16 +2,16 @@ import ReactAsyncSelect, {
   OptionType,
 } from "@/components/form/ReactAsyncSelect";
 import { axiosInstanceAPI } from "@/libs/axios";
-import useMutateEditRegistrationEvent from "@/features/registration-event/hooks/useMutateEditRegistrationEvent";
+import useMutateEditRegistrationEvent from "@/features/event/registration-event/hooks/useMutateEditRegistrationEvent";
 import type {
   typeDataRegistrationEvent,
   typeDataUpdateRegistrationEventPayload,
-} from "@/features/registration-event/type";
+} from "@/features/event/registration-event/type";
 import {
   REGISTRATION_EVENT_STATUS,
   REGISTRATION_EVENT_STATUS_LABELS,
-} from "@/features/registration-event/type";
-import type { typeDataEventCategoryListResponse } from "@/features/event-category/type";
+} from "@/features/event/registration-event/type";
+import type { typeDataEventCategoryListResponse } from "@/features/event/event-category/type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
