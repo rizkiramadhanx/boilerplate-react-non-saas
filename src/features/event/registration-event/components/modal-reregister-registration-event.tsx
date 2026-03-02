@@ -19,7 +19,7 @@ const schema = z.object({
   name: z.string().max(255, "Maksimal 255 karakter").optional(),
   bird_name: z.string().max(255, "Maksimal 255 karakter").optional(),
   address: z.string().max(500, "Maksimal 500 karakter").optional(),
-  position: z.number().min(0, "Posisi min 0").optional(),
+  position: z.number().min(0, "Posisi min 0").nullable().optional(),
 });
 
 export type ReregisterRegistrationEventSchema = z.infer<typeof schema>;
@@ -50,7 +50,7 @@ export default function ModalReregisterRegistrationEvent({
       name: "",
       bird_name: "",
       address: "",
-      position: 0,
+      position: null as number | null,
     },
   });
 
@@ -60,7 +60,7 @@ export default function ModalReregisterRegistrationEvent({
         name: defaultValue.name ?? "",
         bird_name: "",
         address: "",
-        position: 0,
+        position: null,
       });
     }
   }, [open, defaultValue, reset]);
@@ -71,7 +71,7 @@ export default function ModalReregisterRegistrationEvent({
       ...(data.name?.trim() ? { name: data.name.trim() } : {}),
       ...(data.bird_name?.trim() ? { bird_name: data.bird_name.trim() } : {}),
       ...(data.address?.trim() ? { address: data.address.trim() } : {}),
-      ...(data.position !== undefined && data.position !== null
+      ...(data.position != null && data.position !== undefined
         ? { position: data.position }
         : {}),
     };
@@ -111,7 +111,7 @@ export default function ModalReregisterRegistrationEvent({
       name: defaultValue?.name ?? "",
       bird_name: "",
       address: "",
-      position: 0,
+      position: null,
     });
     onClose();
   };
@@ -122,47 +122,99 @@ export default function ModalReregisterRegistrationEvent({
       onClose={handleClose}
       title="Reregister – Isi Data Peserta"
       size="md"
-      closeButtonProps={{ icon: <MdOutlineClose size={16} /> }}
+      centered
+      withCloseButton
+      closeButtonProps={{ icon: <MdOutlineClose /> }}
     >
-      <form onSubmit={handleSubmit(onSubmit)}>
-        <Stack gap="sm">
-          <TextInput
-            label="Nama"
-            placeholder={
-              defaultValue?.name
-                ? `Kosongkan untuk pakai: ${defaultValue.name}`
-                : "Nama peserta"
-            }
-            {...register("name")}
-            error={errors.name?.message}
-            description="Kosongkan untuk memakai nama dari registrasi"
-          />
-          <TextInput
-            label="Nama Burung"
-            placeholder="Nama burung (max 255)"
-            {...register("bird_name")}
-            error={errors.bird_name?.message}
-          />
-          <TextInput
-            label="Alamat"
-            placeholder="Alamat (max 500)"
-            {...register("address")}
-            error={errors.address?.message}
-          />
-          <NumberInput
-            label="Posisi"
-            placeholder="0"
-            min={0}
-            value={watch("position")}
-            onChange={(v) =>
-              setValue("position", v === "" ? 0 : Number(v), {
-                shouldValidate: true,
-              })
-            }
-            error={errors.position?.message}
-          />
-          <Group justify="flex-end" mt="md">
-            <Button onClick={handleClose}>Batal</Button>
+      <form onSubmit={handleSubmit(onSubmit)} noValidate>
+        <Stack gap="md">
+          <div>
+            <label
+              style={{
+                fontSize: "var(--mantine-font-size-sm)",
+                fontWeight: 500,
+                marginBottom: 4,
+                display: "block",
+              }}
+            >
+              Nama
+            </label>
+            <TextInput
+              placeholder={
+                defaultValue?.name
+                  ? `Kosongkan untuk pakai: ${defaultValue.name}`
+                  : "Nama peserta"
+              }
+              size="sm"
+              {...register("name")}
+              error={errors.name?.message}
+            />
+          </div>
+          <div>
+            <label
+              style={{
+                fontSize: "var(--mantine-font-size-sm)",
+                fontWeight: 500,
+                marginBottom: 4,
+                display: "block",
+              }}
+            >
+              Nama Burung
+            </label>
+            <TextInput
+              placeholder="Nama burung"
+              size="sm"
+              {...register("bird_name")}
+              error={errors.bird_name?.message}
+            />
+          </div>
+          <div>
+            <label
+              style={{
+                fontSize: "var(--mantine-font-size-sm)",
+                fontWeight: 500,
+                marginBottom: 4,
+                display: "block",
+              }}
+            >
+              Alamat
+            </label>
+            <TextInput
+              placeholder="Alamat"
+              size="sm"
+              {...register("address")}
+              error={errors.address?.message}
+            />
+          </div>
+          <div>
+            <label
+              style={{
+                fontSize: "var(--mantine-font-size-sm)",
+                fontWeight: 500,
+                marginBottom: 4,
+                display: "block",
+              }}
+            >
+              Posisi
+            </label>
+            <NumberInput
+              placeholder="Kosongkan jika tidak diisi"
+              min={0}
+              hideControls
+              value={watch("position") ?? ""}
+              onChange={(v) => {
+                const num = v === "" || v === undefined ? null : Number(v);
+                setValue("position", num, { shouldValidate: true });
+              }}
+              error={errors.position?.message}
+              size="sm"
+            />
+          </div>
+
+          <Group justify="end" mt="lg">
+            <Button variant="outline" color="gray" onClick={handleClose}>
+              Batal
+            </Button>
             <Button type="submit" color="primary" loading={isPending}>
               Reregister
             </Button>

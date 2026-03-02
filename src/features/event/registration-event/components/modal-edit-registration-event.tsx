@@ -137,6 +137,8 @@ export default function ModalEditRegistrationEvent({
 
   const resolvedCategoryId =
     defaultValue?.event_category?.id ?? defaultValue?.event_category_id ?? "";
+  const resolvedEventId = defaultValue?.event?.id;
+  const resolvedEventName = defaultValue?.event?.name;
 
   const getCategoryLabel = (categoryId: string) =>
     defaultValue?.event_category?.name ??
@@ -145,6 +147,10 @@ export default function ModalEditRegistrationEvent({
 
   useEffect(() => {
     if (open && defaultValue) {
+      const eventOptionFromData =
+        resolvedEventId && resolvedEventName
+          ? { value: resolvedEventId, label: resolvedEventName }
+          : defaultEventOption ?? null;
       const eventCategoryOption = resolvedCategoryId
         ? {
             value: resolvedCategoryId,
@@ -152,14 +158,23 @@ export default function ModalEditRegistrationEvent({
           }
         : null;
       reset({
-        eventOption: defaultEventOption ?? null,
+        eventOption: eventOptionFromData,
         eventCategoryOption,
         name: defaultValue.name,
         phone: defaultValue.phone,
         status: defaultValue.status ?? REGISTRATION_EVENT_STATUS.PENDING,
       });
     }
-  }, [open, defaultValue, defaultEventOption, resolvedCategoryId, eventCategories, reset]);
+  }, [
+    open,
+    defaultValue,
+    defaultEventOption,
+    resolvedCategoryId,
+    resolvedEventId,
+    resolvedEventName,
+    eventCategories,
+    reset,
+  ]);
 
   const handleFormClose = () => {
     reset();
@@ -271,6 +286,7 @@ export default function ModalEditRegistrationEvent({
               control={control}
               render={({ field }) => (
                 <ReactAsyncSelect
+                  key={eventOption?.value ?? "no-event"}
                   loadOptions={loadEventCategoryOptionsForSelect}
                   value={field.value}
                   onChange={(opt) => {

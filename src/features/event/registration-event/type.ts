@@ -19,6 +19,7 @@ export type typeDataRegistrationEventCategory = {
 };
 
 export type typeDataRegistrationEventEvent = {
+  id: string;
   name: string;
   date: string;
 };

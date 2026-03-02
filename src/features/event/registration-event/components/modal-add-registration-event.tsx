@@ -202,6 +202,7 @@ export default function ModalAddRegistrationEvent({
               control={control}
               render={({ field }) => (
                 <ReactAsyncSelect
+                  key={eventOption?.value ?? "no-event"}
                   loadOptions={loadEventCategoryOptionsForSelect}
                   value={field.value}
                   onChange={(opt) => {
