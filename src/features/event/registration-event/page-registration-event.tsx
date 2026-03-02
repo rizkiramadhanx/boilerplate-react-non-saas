@@ -213,13 +213,13 @@ export default function PageRegistrationEvent() {
               onChange={(val) => {
                 const option = val as OptionType | null;
                 setSelectedEvent(option);
+                setSelectedEventCategory(null);
                 setFilter((prev) => ({
                   ...prev,
                   event_id: option?.value ?? "",
-                  event_category_id: option ? prev.event_category_id : "",
+                  event_category_id: "",
                   page: 1,
                 }));
-                if (!option) setSelectedEventCategory(null);
               }}
               placeholder="Filter acara..."
               isClearable
@@ -230,6 +230,7 @@ export default function PageRegistrationEvent() {
             <ReactAsyncSelect
               loadOptions={loadEventCategoryOptionsForSelect}
               value={selectedEventCategory}
+              isDisabled={!selectedEvent?.value}
               onChange={(val) => {
                 const option = val as OptionType | null;
                 setSelectedEventCategory(option);
@@ -441,6 +442,7 @@ export default function PageRegistrationEvent() {
         }}
         onSuccess={onSuccessEdit}
         defaultValue={registrationToEdit}
+        defaultEventOption={selectedEvent}
         eventCategories={categories.map((c) => ({ id: c.id, name: c.name }))}
       />
 

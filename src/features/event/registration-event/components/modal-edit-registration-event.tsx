@@ -12,6 +12,7 @@ import {
   REGISTRATION_EVENT_STATUS_LABELS,
 } from "@/features/event/registration-event/type";
 import type { typeDataEventCategoryListResponse } from "@/features/event/event-category/type";
+import type { typeDataEventListResponse } from "@/features/event/type";
 import { zodResolver } from "@hookform/resolvers/zod";
 import {
   Button,
@@ -22,15 +23,31 @@ import {
   TextInput,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useEffect } from "react";
+import { useCallback, useEffect } from "react";
 import { Controller, useForm } from "react-hook-form";
 import { MdOutlineClose } from "react-icons/md";
 import { z } from "zod";
 
+const DEFAULT_EVENT_OPTIONS_LIMIT = 10;
 const DEFAULT_EVENT_CATEGORY_OPTIONS_LIMIT = 10;
 
+const loadEventOptions = async (inputValue: string): Promise<OptionType[]> => {
+  const response = await axiosInstanceAPI.request<typeDataEventListResponse>({
+    method: "GET",
+    url: "/api/event",
+    params: {
+      page: 1,
+      limit: inputValue ? 20 : DEFAULT_EVENT_OPTIONS_LIMIT,
+      keyword: inputValue || undefined,
+    },
+  });
+  const list = response.data?.data ?? [];
+  return list.map((e) => ({ value: e.id, label: e.name }));
+};
+
 const loadEventCategoryOptions = async (
-  inputValue: string
+  inputValue: string,
+  eventId?: string
 ): Promise<OptionType[]> => {
   const response =
     await axiosInstanceAPI.request<typeDataEventCategoryListResponse>({
@@ -40,6 +57,7 @@ const loadEventCategoryOptions = async (
         page: 1,
         limit: inputValue ? 20 : DEFAULT_EVENT_CATEGORY_OPTIONS_LIMIT,
         keyword: inputValue || undefined,
+        event_id: eventId || undefined,
       },
     });
   const list = response.data?.data ?? [];
@@ -47,6 +65,10 @@ const loadEventCategoryOptions = async (
 };
 
 const schema = z.object({
+  eventOption: z
+    .object({ value: z.string(), label: z.string() })
+    .nullable()
+    .refine((v) => v?.value, { message: "Acara wajib dipilih" }),
   eventCategoryOption: z
     .object({ value: z.string(), label: z.string() })
     .nullable()
@@ -75,12 +97,14 @@ export default function ModalEditRegistrationEvent({
   onClose,
   onSuccess,
   defaultValue,
+  defaultEventOption = null,
   eventCategories = [],
 }: {
   open: boolean;
   onClose: () => void;
   onSuccess: () => void;
   defaultValue: typeDataRegistrationEvent | null;
+  defaultEventOption?: OptionType | null;
   eventCategories?: { id: string; name: string }[];
 }) {
   const {
@@ -94,6 +118,7 @@ export default function ModalEditRegistrationEvent({
     resolver: zodResolver(schema),
     mode: "onChange",
     defaultValues: {
+      eventOption: null,
       eventCategoryOption: null,
       name: "",
       phone: "",
@@ -102,6 +127,13 @@ export default function ModalEditRegistrationEvent({
   });
 
   const { mutate, isPending: isSubmitting } = useMutateEditRegistrationEvent();
+
+  const eventOption = watch("eventOption");
+  const loadEventCategoryOptionsForSelect = useCallback(
+    (inputValue: string) =>
+      loadEventCategoryOptions(inputValue, eventOption?.value),
+    [eventOption?.value],
+  );
 
   const resolvedCategoryId =
     defaultValue?.event_category?.id ?? defaultValue?.event_category_id ?? "";
@@ -120,13 +152,14 @@ export default function ModalEditRegistrationEvent({
           }
         : null;
       reset({
+        eventOption: defaultEventOption ?? null,
         eventCategoryOption,
         name: defaultValue.name,
         phone: defaultValue.phone,
         status: defaultValue.status ?? REGISTRATION_EVENT_STATUS.PENDING,
       });
     }
-  }, [open, defaultValue, resolvedCategoryId, eventCategories, reset]);
+  }, [open, defaultValue, defaultEventOption, resolvedCategoryId, eventCategories, reset]);
 
   const handleFormClose = () => {
     reset();
@@ -200,6 +233,37 @@ export default function ModalEditRegistrationEvent({
                 display: "block",
               }}
             >
+              Acara
+            </label>
+            <Controller
+              name="eventOption"
+              control={control}
+              render={({ field }) => (
+                <ReactAsyncSelect
+                  loadOptions={loadEventOptions}
+                  value={field.value}
+                  onChange={(opt) => {
+                    const single = Array.isArray(opt) ? null : opt;
+                    field.onChange(single ?? null);
+                    setValue("eventCategoryOption", null);
+                  }}
+                  placeholder="Pilih acara"
+                  isClearable
+                  defaultOptions
+                  error={errors.eventOption?.message as string | undefined}
+                />
+              )}
+            />
+          </div>
+          <div>
+            <label
+              style={{
+                fontSize: "var(--mantine-font-size-sm)",
+                fontWeight: 500,
+                marginBottom: 4,
+                display: "block",
+              }}
+            >
               Kategori Event
             </label>
             <Controller
@@ -207,7 +271,7 @@ export default function ModalEditRegistrationEvent({
               control={control}
               render={({ field }) => (
                 <ReactAsyncSelect
-                  loadOptions={loadEventCategoryOptions}
+                  loadOptions={loadEventCategoryOptionsForSelect}
                   value={field.value}
                   onChange={(opt) => {
                     const single = Array.isArray(opt) ? null : opt;
@@ -221,6 +285,7 @@ export default function ModalEditRegistrationEvent({
                       : true
                   }
                   cacheOptions
+                  isDisabled={!eventOption?.value}
                   error={
                     errors.eventCategoryOption?.message as string | undefined
                   }

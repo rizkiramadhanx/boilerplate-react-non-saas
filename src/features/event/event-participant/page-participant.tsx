@@ -9,14 +9,7 @@ import type {
 } from "@/features/event/event-participant/type";
 import { axiosInstanceAPI } from "@/libs/axios";
 import dayjs from "@/libs/dayjs";
-import {
-  Box,
-  Button,
-  Collapse,
-  Group,
-  Table,
-  Text,
-} from "@mantine/core";
+import { Box, Button, Group, Table, Text } from "@mantine/core";
 import { Fragment, useState } from "react";
 import { TiArrowBack } from "react-icons/ti";
 import { useNavigate } from "react-router";
@@ -42,7 +35,7 @@ export default function PageParticipant() {
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
 
   const { data, isLoading, isSuccess } = useGetParticipantsByEvent(
-    selectedEvent?.value
+    selectedEvent?.value,
   );
   const groups: ParticipantsByEventGroup[] = data?.data ?? [];
 
@@ -90,101 +83,109 @@ export default function PageParticipant() {
       )}
 
       {selectedEvent?.value && (
-        <Table.ScrollContainer minWidth={400}>
-          <Table striped>
+        <Table.ScrollContainer minWidth={600}>
+          <Table striped withTableBorder withColumnBorders>
             <Table.Thead>
-              <Table.Tr>
-                <Table.Th>Kategori</Table.Th>
-                <Table.Th>Jumlah Peserta</Table.Th>
-                <Table.Th w={80}></Table.Th>
+              <Table.Tr bg="primary" c="white">
+                <Table.Th c="inherit">Kategori</Table.Th>
+                <Table.Th c="inherit">Nama</Table.Th>
+                <Table.Th c="inherit">Nama Burung</Table.Th>
+                <Table.Th c="inherit">Alamat</Table.Th>
+                <Table.Th c="inherit">Posisi</Table.Th>
+                <Table.Th c="inherit">Dibuat</Table.Th>
+                <Table.Th c="inherit">Aksi</Table.Th>
               </Table.Tr>
             </Table.Thead>
             <Table.Tbody>
               {isLoading && (
                 <Table.Tr>
-                  <Table.Td colSpan={3}>Memuat...</Table.Td>
+                  <Table.Td colSpan={7}>Memuat...</Table.Td>
                 </Table.Tr>
               )}
               {isSuccess && groups.length === 0 && (
                 <Table.Tr>
-                  <Table.Td colSpan={3}>Tidak ada data peserta.</Table.Td>
+                  <Table.Td colSpan={7}>Tidak ada data peserta.</Table.Td>
                 </Table.Tr>
               )}
               {isSuccess &&
                 groups.length > 0 &&
                 groups.map((group, index) => (
                   <Fragment key={group.event_category.id}>
-                    <Table.Tr>
-                      <Table.Td>
-                        <Text size="sm" fw={500}>
-                          {group.event_category.name}
-                        </Text>
-                      </Table.Td>
-                      <Table.Td>
-                        <Text size="sm">{group.data.length}</Text>
-                      </Table.Td>
-                      <Table.Td>
-                        <Button
-                          variant="subtle"
-                          size="xs"
-                          p={4}
-                          onClick={() => toggleExpand(index)}
-                          disabled={group.data.length === 0}
-                        >
-                          {expandedIndex === index ? (
-                            <MdExpandLess size={20} />
-                          ) : (
-                            <MdExpandMore size={20} />
-                          )}
-                        </Button>
-                      </Table.Td>
-                    </Table.Tr>
-                    <Table.Tr>
-                      <Table.Td colSpan={3} p={0} style={{ borderBottom: "none", verticalAlign: "top" }}>
-                        <Collapse in={expandedIndex === index}>
-                          <Box p="sm" bg="gray.0">
-                            <Table withTableBorder withColumnBorders>
-                              <Table.Thead>
-                                <Table.Tr>
-                                  <Table.Th>Nama</Table.Th>
-                                  <Table.Th>Nama Burung</Table.Th>
-                                  <Table.Th>Alamat</Table.Th>
-                                  <Table.Th>Posisi</Table.Th>
-                                  <Table.Th>Dibuat</Table.Th>
-                                </Table.Tr>
-                              </Table.Thead>
-                              <Table.Tbody>
-                                {group.data.map((p: Participant) => (
-                                  <Table.Tr key={p.id}>
-                                    <Table.Td>
-                                      <Text size="sm">{p.name}</Text>
-                                    </Table.Td>
-                                    <Table.Td>
-                                      <Text size="sm">{p.bird_name ?? "-"}</Text>
-                                    </Table.Td>
-                                    <Table.Td>
-                                      <Text size="sm">{p.address ?? "-"}</Text>
-                                    </Table.Td>
-                                    <Table.Td>
-                                      <Text size="sm">{p.position}</Text>
-                                    </Table.Td>
-                                    <Table.Td>
-                                      <Text size="sm">
-                                        {p.created_at
-                                          ? dayjs(p.created_at).format(
-                                              "DD MMM YYYY, HH.mm"
-                                            )
-                                          : "-"}
-                                      </Text>
-                                    </Table.Td>
-                                  </Table.Tr>
-                                ))}
-                              </Table.Tbody>
-                            </Table>
-                          </Box>
-                        </Collapse>
+                    <Table.Tr
+                      bg="gray.1"
+                      style={{
+                        cursor: group.data.length ? "pointer" : undefined,
+                      }}
+                      onClick={() => group.data.length && toggleExpand(index)}
+                    >
+                      <Table.Td colSpan={7} py="xs">
+                        <Group gap="xs" wrap="nowrap">
+                          <Button
+                            color="primary"
+                            variant="subtle"
+                            size="xs"
+                            p={4}
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              toggleExpand(index);
+                            }}
+                            disabled={group.data.length === 0}
+                          >
+                            {expandedIndex === index ? (
+                              <MdExpandLess size={20} />
+                            ) : (
+                              <MdExpandMore size={20} />
+                            )}
+                          </Button>
+                          <Text size="sm" fw={500}>
+                            {group.event_category.name}
+                          </Text>
+                          <Text size="sm" c="dimmed">
+                            ({group.data.length} peserta)
+                          </Text>
+                        </Group>
                       </Table.Td>
                     </Table.Tr>
+                    {expandedIndex === index &&
+                      group.data.map((p: Participant) => (
+                        <Table.Tr key={p.id}>
+                          <Table.Td>
+                            <Text size="sm" lineClamp={2}>
+                              {group.event_category.name}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>
+                            <Text size="sm" lineClamp={2}>
+                              {p.name}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>
+                            <Text size="sm" lineClamp={2}>
+                              {p.bird_name ?? "-"}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>
+                            <Text size="sm" lineClamp={2}>
+                              {p.address ?? "-"}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>
+                            <Text size="sm" lineClamp={2}>
+                              {p.position}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>
+                            <Text size="sm">
+                              {p.created_at
+                                ? dayjs(p.created_at).format(
+                                    "HH:mm, DD MMM YYYY",
+                                  )
+                                : "-"}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>HH</Table.Td>
+                        </Table.Tr>
+                      ))}
                   </Fragment>
                 ))}
             </Table.Tbody>
