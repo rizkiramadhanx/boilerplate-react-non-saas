@@ -2,7 +2,7 @@ import { MODULE_LIST } from "@/enum/module";
 import { ROUTES } from "@/enum/routes";
 import { ReactNode } from "react";
 import { BiUser } from "react-icons/bi";
-import { FaCog, FaDatabase } from "react-icons/fa";
+import { FaCog, FaDatabase, FaHome } from "react-icons/fa";
 import { HiShieldCheck } from "react-icons/hi";
 import { MdCategory, MdEvent, MdEventNote, MdHistory, MdHowToReg } from "react-icons/md";
 
@@ -22,6 +22,12 @@ export type SidebarMenuItem = {
 };
 
 const SidebarMenu: SidebarMenuItem[] = [
+  {
+    title: "Dashboard",
+    icon: <FaHome />,
+    path: ROUTES.Dashboard,
+    modules: [MODULE_LIST.Dashboard.Read],
+  },
   {
     title: "Master Data",
     icon: <FaDatabase />,
@@ -67,17 +73,10 @@ const SidebarMenu: SidebarMenuItem[] = [
     ],
   },
   {
-    title: "Log",
+    title: "Log Aktivitas",
     icon: <MdHistory />,
     path: ROUTES.Log.View,
-    children: [
-      {
-        title: "Log Aktivitas",
-        icon: <MdHistory />,
-        path: ROUTES.Log.View,
-        modules: [MODULE_LIST.Log.Read],
-      },
-    ],
+    modules: [MODULE_LIST.Log.Read],
   },
   {
     title: "Other Menu",

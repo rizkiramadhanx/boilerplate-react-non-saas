@@ -1,7 +1,7 @@
 import { useEffect } from "react";
 import { useLocation, useNavigate } from "react-router";
 
-const protectedPath = ["/master-data", "/event", "/log"];
+const protectedPath = ["/dashboard", "/master-data", "/event", "/log"];
 export default function ProtectedLayout({
   children,
 }: {

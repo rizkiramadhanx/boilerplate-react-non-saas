@@ -11,7 +11,11 @@ const customTheme = createTheme({
     },
     Table: {
       styles: () => ({
-        thead: {},
+        table: { whiteSpace: "nowrap" },
+        thead: { whiteSpace: "nowrap" },
+        tbody: { whiteSpace: "nowrap" },
+        th: { whiteSpace: "nowrap" },
+        td: { whiteSpace: "nowrap" },
       }),
     },
     Input: {

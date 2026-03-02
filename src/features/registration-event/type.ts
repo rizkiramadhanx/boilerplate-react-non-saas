@@ -18,6 +18,11 @@ export type typeDataRegistrationEventCategory = {
   name: string;
 };
 
+export type typeDataRegistrationEventEvent = {
+  name: string;
+  date: string;
+};
+
 export type typeDataRegistrationEvent = {
   id: string;
   event_category_id?: string;
@@ -29,6 +34,7 @@ export type typeDataRegistrationEvent = {
   created_at: string;
   updated_at: string;
   event_category?: typeDataRegistrationEventCategory;
+  event?: typeDataRegistrationEventEvent;
 };
 
 export type typeDataRegistrationEventMeta = {

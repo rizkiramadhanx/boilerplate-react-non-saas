@@ -1,5 +1,6 @@
 import NotFound from "@/components/page/page-not-found";
 import AuthenticationRoutes from "@/routes/authentication";
+import DashboardRoutes from "@/routes/dashboard";
 import EventRoutes from "@/routes/event";
 import LogRoutes from "@/routes/log";
 import { BrowserRouter, useRoutes } from "react-router";
@@ -8,6 +9,7 @@ import MasterDataRoutes from "@/routes/master-data";
 function AllRoutes() {
   const routes = useRoutes([
     ...AuthenticationRoutes,
+    ...DashboardRoutes,
     ...MasterDataRoutes,
     ...EventRoutes,
     ...LogRoutes,

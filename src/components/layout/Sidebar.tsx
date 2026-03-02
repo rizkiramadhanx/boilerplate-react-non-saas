@@ -12,7 +12,7 @@ import { useMediaQuery } from "@mantine/hooks";
 
 function userHasAnyModule(
   userModules: string[] | undefined,
-  itemModules: string[] | undefined
+  itemModules: string[] | undefined,
 ): boolean {
   if (!itemModules?.length) return false;
   if (!userModules?.length) return false;
@@ -21,13 +21,13 @@ function userHasAnyModule(
 
 function getVisibleMenu(
   menu: SidebarMenuItem[],
-  userModules: string[] | undefined
+  userModules: string[] | undefined,
 ): Array<SidebarMenuItem & { visibleChildren?: SidebarMenuChild[] }> {
   return menu
     .map((item) => {
       if (item.children?.length) {
         const visibleChildren = item.children.filter((child) =>
-          userHasAnyModule(userModules, child.modules)
+          userHasAnyModule(userModules, child.modules),
         );
         if (visibleChildren.length === 0) return null;
         return { ...item, visibleChildren };
@@ -55,7 +55,7 @@ export default function SidebarResponsive() {
 
   const visibleMenu = useMemo(
     () => getVisibleMenu(SidebarMenu, userModules),
-    [userModules]
+    [userModules],
   );
 
   const sidebarVisible = isMobile ? isSidebarOpenMobile : isSidebarOpen;
@@ -134,7 +134,7 @@ export default function SidebarResponsive() {
                   return {
                     backgroundColor: isDark
                       ? "var(--mantine-color-gray-7)"
-                      : "var(--mantine-color-primary-5)",
+                      : "var(--mantine-color-primary-6)",
                     borderRadius: "5px",
                     width: "100%",
                     color: "white",

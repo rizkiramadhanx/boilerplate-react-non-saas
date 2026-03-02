@@ -1,4 +1,7 @@
 export const MODULE_LIST = {
+  Dashboard: {
+    Read: "dashboard:read",
+  },
   MasterData: {
     Role: {
       Create: "role:create",

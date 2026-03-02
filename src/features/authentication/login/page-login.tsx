@@ -1,4 +1,3 @@
-import { ROUTES } from "@/enum/routes";
 import useMutateLogin from "@/features/authentication/login/hooks/useMutateLogin";
 import useUserStore from "@/store/user";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -58,7 +57,7 @@ export default function Login() {
             color: "green",
           });
 
-          router(ROUTES.MasterData.User.View, { replace: true });
+          router("/dashboard", { replace: true });
         },
         onError: (e) => {
           console.log(e);

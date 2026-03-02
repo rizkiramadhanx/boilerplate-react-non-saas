@@ -1,8 +1,13 @@
+import ReactAsyncSelect, {
+  OptionType,
+} from "@/components/form/ReactAsyncSelect";
 import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
 import PaginationTotal from "@/components/moleculs/PaginationTotal";
-import useGetAllEventCategory from "@/features/event-category/hooks/useGetAllEventCategory";
+import type { typeDataEventCategoryListResponse } from "@/features/event-category/type";
+import type { typeDataEventListResponse } from "@/features/event/type";
 import ModalAddRegistrationEvent from "@/features/registration-event/components/modal-add-registration-event";
 import ModalEditRegistrationEvent from "@/features/registration-event/components/modal-edit-registration-event";
+import useGetAllEventCategory from "@/features/event-category/hooks/useGetAllEventCategory";
 import useGetAllRegistrationEvent from "@/features/registration-event/hooks/useGetAllRegistrationEvent";
 import useMutateDeleteRegistrationEvent from "@/features/registration-event/hooks/useMutateDeleteRegistrationEvent";
 import { REGISTRATION_EVENT_STATUS_BADGE_COLOR } from "@/features/registration-event/constant";
@@ -10,6 +15,7 @@ import type { typeDataRegistrationEvent } from "@/features/registration-event/ty
 import { REGISTRATION_EVENT_STATUS_LABELS } from "@/features/registration-event/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import dayjs from "@/libs/dayjs";
+import { axiosInstanceAPI } from "@/libs/axios";
 import {
   Badge,
   Box,
@@ -18,15 +24,47 @@ import {
   Group,
   Input,
   Pagination,
-  Select,
   Table,
   Text,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { CiSearch } from "react-icons/ci";
 import { TiArrowBack } from "react-icons/ti";
 import { useNavigate } from "react-router";
+
+const loadEventOptions = async (inputValue: string): Promise<OptionType[]> => {
+  const response = await axiosInstanceAPI.request<typeDataEventListResponse>({
+    method: "GET",
+    url: "/api/event",
+    params: {
+      page: 1,
+      limit: 20,
+      keyword: inputValue || undefined,
+    },
+  });
+  const list = response.data?.data ?? [];
+  return list.map((e) => ({ value: e.id, label: e.name }));
+};
+
+const loadEventCategoryOptions = async (
+  inputValue: string,
+  eventId?: string,
+): Promise<OptionType[]> => {
+  const response =
+    await axiosInstanceAPI.request<typeDataEventCategoryListResponse>({
+      method: "GET",
+      url: "/api/event-category",
+      params: {
+        page: 1,
+        limit: 20,
+        keyword: inputValue || undefined,
+        event_id: eventId || undefined,
+      },
+    });
+  const list = response.data?.data ?? [];
+  return list.map((c) => ({ value: c.id, label: c.name }));
+};
 
 export default function PageRegistrationEvent() {
   const navigate = useNavigate();
@@ -35,9 +73,13 @@ export default function PageRegistrationEvent() {
     keyword: "",
     page: 1,
     limit: 25,
+    event_id: "" as string,
     event_category_id: "" as string,
   });
   const [inputSearch, setInputSearch] = useState("");
+  const [selectedEvent, setSelectedEvent] = useState<OptionType | null>(null);
+  const [selectedEventCategory, setSelectedEventCategory] =
+    useState<OptionType | null>(null);
 
   const { data: categoryListData } = useGetAllEventCategory({
     page: 1,
@@ -45,10 +87,12 @@ export default function PageRegistrationEvent() {
     keyword: "",
   });
   const categories = categoryListData?.data?.data ?? [];
-  const categoryFilterOptions = [
-    { value: "", label: "Semua Kategori" },
-    ...categories.map((c) => ({ value: c.id, label: c.name })),
-  ];
+
+  const loadEventCategoryOptionsForSelect = useCallback(
+    (inputValue: string) =>
+      loadEventCategoryOptions(inputValue, filter.event_id || undefined),
+    [filter.event_id],
+  );
 
   const {
     data: dataRegistration,
@@ -59,6 +103,7 @@ export default function PageRegistrationEvent() {
     page: filter.page,
     limit: filter.limit,
     keyword: filter.keyword,
+    event_id: filter.event_id || undefined,
     event_category_id: filter.event_category_id || undefined,
   });
 
@@ -132,7 +177,11 @@ export default function PageRegistrationEvent() {
         direction={{ base: "column", md: "row" }}
         gap={10}
         mt={10}
-        sx={{ justifyContent: "space-between", alignItems: "center", flexWrap: "wrap" }}
+        sx={{
+          justifyContent: "space-between",
+          alignItems: "center",
+          flexWrap: "wrap",
+        }}
       >
         <Button
           w={{ base: "100%", md: "auto" }}
@@ -144,21 +193,44 @@ export default function PageRegistrationEvent() {
           Tambah Pendaftaran
         </Button>
         <Group gap="xs" wrap="wrap">
-          <Select
-            size="sm"
-            placeholder="Filter kategori"
-            data={categoryFilterOptions}
-            value={filter.event_category_id || null}
-            onChange={(value) =>
-              setFilter((prev) => ({
-                ...prev,
-                event_category_id: value ?? "",
-                page: 1,
-              }))
-            }
-            clearable
-            w={{ base: "100%", sm: 200 }}
-          />
+          <Box w={{ base: "100%", sm: 200 }}>
+            <ReactAsyncSelect
+              loadOptions={loadEventOptions}
+              value={selectedEvent}
+              onChange={(val) => {
+                const option = val as OptionType | null;
+                setSelectedEvent(option);
+                setFilter((prev) => ({
+                  ...prev,
+                  event_id: option?.value ?? "",
+                  event_category_id: option ? prev.event_category_id : "",
+                  page: 1,
+                }));
+                if (!option) setSelectedEventCategory(null);
+              }}
+              placeholder="Filter acara..."
+              isClearable
+              defaultOptions
+            />
+          </Box>
+          <Box w={{ base: "100%", sm: 220 }}>
+            <ReactAsyncSelect
+              loadOptions={loadEventCategoryOptionsForSelect}
+              value={selectedEventCategory}
+              onChange={(val) => {
+                const option = val as OptionType | null;
+                setSelectedEventCategory(option);
+                setFilter((prev) => ({
+                  ...prev,
+                  event_category_id: option?.value ?? "",
+                  page: 1,
+                }));
+              }}
+              placeholder="Filter kategori event..."
+              isClearable
+              defaultOptions
+            />
+          </Box>
           <Input
             size="sm"
             leftSection={<CiSearch size={18} />}
@@ -181,9 +253,10 @@ export default function PageRegistrationEvent() {
         <Table striped>
           <Table.Thead>
             <Table.Tr>
-              <Table.Th>Kategori Event</Table.Th>
               <Table.Th>Nama</Table.Th>
               <Table.Th>Telepon</Table.Th>
+              <Table.Th>Kategori Event - Event</Table.Th>
+              <Table.Th>Tanggal Lomba</Table.Th>
               <Table.Th>Status</Table.Th>
               <Table.Th>Expired</Table.Th>
               <Table.Th>Reregister</Table.Th>
@@ -197,26 +270,37 @@ export default function PageRegistrationEvent() {
               registrations.map((row: typeDataRegistrationEvent) => (
                 <Table.Tr key={row.id}>
                   <Table.Td>
-                    <Text size="sm">
-                      {row.event_category?.name ?? "-"}
-                    </Text>
-                  </Table.Td>
-                  <Table.Td>
                     <Text size="sm">{row.name}</Text>
                   </Table.Td>
                   <Table.Td>
                     <Text size="sm">{row.phone}</Text>
                   </Table.Td>
                   <Table.Td>
+                    <Text size="sm">
+                      {[row.event_category?.name, row.event?.name]
+                        .filter(Boolean)
+                        .join(" - ") || "-"}
+                    </Text>
+                  </Table.Td>
+                  <Table.Td>
+                    <Text size="sm">
+                      {row.event?.date
+                        ? dayjs(row.event.date).format("DD MMM YYYY")
+                        : "-"}
+                    </Text>
+                  </Table.Td>
+                  <Table.Td>
                     {row.status ? (
                       <Badge
                         color={
-                          REGISTRATION_EVENT_STATUS_BADGE_COLOR[row.status] ?? "gray"
+                          REGISTRATION_EVENT_STATUS_BADGE_COLOR[row.status] ??
+                          "gray"
                         }
                         variant="light"
                         size="sm"
                       >
-                        {REGISTRATION_EVENT_STATUS_LABELS[row.status] ?? row.status}
+                        {REGISTRATION_EVENT_STATUS_LABELS[row.status] ??
+                          row.status}
                       </Badge>
                     ) : (
                       <Text size="sm">-</Text>
@@ -225,26 +309,28 @@ export default function PageRegistrationEvent() {
                   <Table.Td>
                     <Text size="sm">
                       {row.expired_at
-                        ? dayjs(row.expired_at).format("DD MMM YYYY, HH.mm")
+                        ? dayjs(row.expired_at).format(" HH:mm, DD MMM YYYY")
                         : "-"}
                     </Text>
                   </Table.Td>
                   <Table.Td>
                     <Text size="sm">
                       {row.time_reregistration
-                        ? dayjs(row.time_reregistration).format("DD MMM YYYY, HH.mm")
+                        ? dayjs(row.time_reregistration).format(
+                            " HH:mm, DD MMM YYYY",
+                          )
                         : "-"}
                     </Text>
                   </Table.Td>
                   <Table.Td>
                     <Text size="sm">
                       {row.created_at
-                        ? dayjs(row.created_at).format("DD MMM YYYY, HH.mm")
+                        ? dayjs(row.created_at).format(" HH:mm, DD MMM YYYY")
                         : "-"}
                     </Text>
                   </Table.Td>
                   <Table.Td>
-                    <Box sx={{ display: "flex", gap: 5, flexWrap: "wrap" }}>
+                    <Box sx={{ display: "flex", gap: 5, flexWrap: "nowrap" }}>
                       <Button
                         color="blue"
                         size="sm"
@@ -271,14 +357,14 @@ export default function PageRegistrationEvent() {
               ))}
             {isSuccess && registrations.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={8} align="center" height={50}>
+                <Table.Td colSpan={9} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={8} align="center" height={50}>
+                <Table.Td colSpan={9} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -286,7 +372,14 @@ export default function PageRegistrationEvent() {
           </Table.Tbody>
         </Table>
       </Table.ScrollContainer>
-      <Flex mt={10} justify="space-between" align="center" px={20} wrap="wrap" gap="sm">
+      <Flex
+        mt={10}
+        justify="space-between"
+        align="center"
+        px={20}
+        wrap="wrap"
+        gap="sm"
+      >
         <PaginationTotal
           total={meta?.total ?? 0}
           page={filter.page}

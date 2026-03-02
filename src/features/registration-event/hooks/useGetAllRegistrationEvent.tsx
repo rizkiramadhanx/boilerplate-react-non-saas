@@ -7,6 +7,7 @@ type typeDataGetAllRegistrationEventParams = {
   page?: number;
   limit?: number;
   keyword?: string;
+  event_id?: string;
   event_category_id?: string;
 };
 
@@ -14,10 +15,18 @@ export default function useGetAllRegistrationEvent({
   page = 1,
   limit = 25,
   keyword = "",
+  event_id,
   event_category_id,
 }: typeDataGetAllRegistrationEventParams) {
   return useQuery({
-    queryKey: ["registration-event", page, limit, keyword, event_category_id],
+    queryKey: [
+      "registration-event",
+      page,
+      limit,
+      keyword,
+      event_id,
+      event_category_id,
+    ],
     queryFn: async () => {
       const response =
         await axiosInstanceAPI.request<typeDataRegistrationEventListResponse>({
@@ -27,6 +36,7 @@ export default function useGetAllRegistrationEvent({
             page,
             limit,
             keyword: isUndefined(keyword),
+            event_id: isUndefined(event_id),
             event_category_id: isUndefined(event_category_id),
           },
         });
