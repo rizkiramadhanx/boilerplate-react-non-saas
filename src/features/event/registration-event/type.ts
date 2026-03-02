@@ -74,3 +74,11 @@ export type typeDataUpdateRegistrationEventPayload = {
   time_reregistration?: string;
   status?: string;
 };
+
+/** Payload untuk POST /api/registration-event/:id/reregister (semua opsional) */
+export type typeDataReregisterRegistrationEventPayload = {
+  name?: string;
+  bird_name?: string;
+  address?: string;
+  position?: number;
+};

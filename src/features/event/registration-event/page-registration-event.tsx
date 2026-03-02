@@ -7,12 +7,16 @@ import type { typeDataEventCategoryListResponse } from "@/features/event/event-c
 import type { typeDataEventListResponse } from "@/features/event/type";
 import ModalAddRegistrationEvent from "@/features/event/registration-event/components/modal-add-registration-event";
 import ModalEditRegistrationEvent from "@/features/event/registration-event/components/modal-edit-registration-event";
+import ModalReregisterRegistrationEvent from "@/features/event/registration-event/components/modal-reregister-registration-event";
 import useGetAllEventCategory from "@/features/event/event-category/hooks/useGetAllEventCategory";
 import useGetAllRegistrationEvent from "@/features/event/registration-event/hooks/useGetAllRegistrationEvent";
 import useMutateDeleteRegistrationEvent from "@/features/event/registration-event/hooks/useMutateDeleteRegistrationEvent";
 import { REGISTRATION_EVENT_STATUS_BADGE_COLOR } from "@/features/event/registration-event/constant";
 import type { typeDataRegistrationEvent } from "@/features/event/registration-event/type";
-import { REGISTRATION_EVENT_STATUS_LABELS } from "@/features/event/registration-event/type";
+import {
+  REGISTRATION_EVENT_STATUS_LABELS,
+  REGISTRATION_EVENT_STATUS,
+} from "@/features/event/registration-event/type";
 import { useDebounceCallback } from "@/hooks/useDebounceCallback";
 import dayjs from "@/libs/dayjs";
 import { axiosInstanceAPI } from "@/libs/axios";
@@ -128,8 +132,17 @@ export default function PageRegistrationEvent() {
   const [modalDeleteOpen, setModalDeleteOpen] = useState(false);
   const [registrationToDelete, setRegistrationToDelete] =
     useState<typeDataRegistrationEvent | null>(null);
+  const [openReregister, setOpenReregister] = useState(false);
+  const [registrationToReregister, setRegistrationToReregister] =
+    useState<typeDataRegistrationEvent | null>(null);
   const { mutate: deleteRegistration, isPending: isPendingDelete } =
     useMutateDeleteRegistrationEvent();
+
+  const onSuccessReregister = () => {
+    setOpenReregister(false);
+    setRegistrationToReregister(null);
+    refetch();
+  };
 
   const handleDeleteRegistration = () => {
     if (!registrationToDelete?.id) return;
@@ -259,7 +272,7 @@ export default function PageRegistrationEvent() {
               <Table.Th>Tanggal Lomba</Table.Th>
               <Table.Th>Status</Table.Th>
               <Table.Th>Expired</Table.Th>
-              <Table.Th>Reregister</Table.Th>
+              <Table.Th>Daftar Ulang</Table.Th>
               <Table.Th>Dibuat</Table.Th>
               <Table.Th>Aksi</Table.Th>
             </Table.Tr>
@@ -333,16 +346,33 @@ export default function PageRegistrationEvent() {
                   </Table.Td>
                   <Table.Td>
                     <Box sx={{ display: "flex", gap: 5, flexWrap: "nowrap" }}>
-                      <Button
-                        color="blue"
-                        size="sm"
-                        onClick={() => {
-                          setRegistrationToEdit(row);
-                          setOpenEdit(true);
-                        }}
-                      >
-                        Edit
-                      </Button>
+                      {String(row.status).toUpperCase() ===
+                        REGISTRATION_EVENT_STATUS.PAID &&
+                        !row.time_reregistration && (
+                          <Button
+                            size="sm"
+                            color="green"
+                            onClick={() => {
+                              setRegistrationToReregister(row);
+                              setOpenReregister(true);
+                            }}
+                          >
+                            Daftar Ulang
+                          </Button>
+                        )}
+                      {!row.time_reregistration && (
+                        <Button
+                          color="blue"
+                          size="sm"
+                          onClick={() => {
+                            setRegistrationToEdit(row);
+                            setOpenEdit(true);
+                          }}
+                        >
+                          Edit
+                        </Button>
+                      )}
+
                       <Button
                         size="sm"
                         color="red"
@@ -412,6 +442,16 @@ export default function PageRegistrationEvent() {
         onSuccess={onSuccessEdit}
         defaultValue={registrationToEdit}
         eventCategories={categories.map((c) => ({ id: c.id, name: c.name }))}
+      />
+
+      <ModalReregisterRegistrationEvent
+        open={openReregister}
+        onClose={() => {
+          setOpenReregister(false);
+          setRegistrationToReregister(null);
+        }}
+        onSuccess={onSuccessReregister}
+        defaultValue={registrationToReregister}
       />
 
       <ModalDeleteConfirmation
