@@ -42,4 +42,8 @@ export const MODULE_LIST = {
   Log: {
     Read: "log:read",
   },
+  Financial: {
+    Read: "financial:read",
+    Delete: "financial:delete",
+  },
 };

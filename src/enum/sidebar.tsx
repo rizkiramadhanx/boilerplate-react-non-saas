@@ -3,8 +3,8 @@ import { ROUTES } from "@/enum/routes";
 import { ReactNode } from "react";
 import { BiUser } from "react-icons/bi";
 import { FaCog, FaDatabase, FaHome } from "react-icons/fa";
-import { HiShieldCheck } from "react-icons/hi";
-import { MdCategory, MdEvent, MdEventNote, MdHistory, MdHowToReg, MdPeople } from "react-icons/md";
+import { HiCurrencyDollar, HiShieldCheck } from "react-icons/hi";
+import { MdCategory, MdEvent, MdEventNote, MdHistory, MdHowToReg, MdPeople, MdPointOfSale } from "react-icons/md";
 
 export type SidebarMenuChild = {
   title: string;
@@ -70,11 +70,23 @@ const SidebarMenu: SidebarMenuItem[] = [
         path: ROUTES.RegistrationEvent.View,
         modules: [MODULE_LIST.RegistrationEvent.Read],
       },
-      {
-        title: "Peserta",
+{
+    title: "Peserta",
         icon: <MdPeople />,
         path: ROUTES.Participant.View,
         modules: [MODULE_LIST.Participant.Read],
+      },
+    ],
+  },
+  {
+    title: "Keuangan",
+    icon: <HiCurrencyDollar />,
+    children: [
+      {
+        title: "Penjualan Tiket",
+        icon: <MdPointOfSale />,
+        path: ROUTES.Financial.TicketSales,
+        modules: [MODULE_LIST.Financial.Read],
       },
     ],
   },

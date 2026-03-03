@@ -27,6 +27,9 @@ export const ROUTES = {
   Log: {
     View: "/log",
   },
+  Financial: {
+    TicketSales: "/keuangan/penjualan-tiket",
+  },
   Menu: {
     ChildMenu: {
       View: "/menu/child-menu",
