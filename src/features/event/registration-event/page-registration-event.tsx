@@ -8,6 +8,7 @@ import type { typeDataEventListResponse } from "@/features/event/type";
 import ModalAddRegistrationEvent from "@/features/event/registration-event/components/modal-add-registration-event";
 import ModalEditRegistrationEvent from "@/features/event/registration-event/components/modal-edit-registration-event";
 import ModalReregisterRegistrationEvent from "@/features/event/registration-event/components/modal-reregister-registration-event";
+import ModalUpdateStatusByTrx from "@/features/event/registration-event/components/modal-update-status-by-trx";
 import useGetAllEventCategory from "@/features/event/event-category/hooks/useGetAllEventCategory";
 import useGetAllRegistrationEvent from "@/features/event/registration-event/hooks/useGetAllRegistrationEvent";
 import useMutateDeleteRegistrationEvent from "@/features/event/registration-event/hooks/useMutateDeleteRegistrationEvent";
@@ -22,6 +23,7 @@ import dayjs from "@/libs/dayjs";
 import { axiosInstanceAPI } from "@/libs/axios";
 import useFilterEventStore from "@/store/filter-event";
 import {
+  ActionIcon,
   Badge,
   Box,
   Button,
@@ -31,10 +33,12 @@ import {
   Pagination,
   Table,
   Text,
+  Tooltip,
 } from "@mantine/core";
 import { notifications } from "@mantine/notifications";
 import { useCallback, useState } from "react";
 import { CiSearch } from "react-icons/ci";
+import { MdContentCopy } from "react-icons/md";
 import { TiArrowBack } from "react-icons/ti";
 import { useNavigate } from "react-router";
 
@@ -82,6 +86,7 @@ export default function PageRegistrationEvent() {
     setEventCategoryId: setStoreEventCategoryId,
   } = useFilterEventStore();
   const [openAdd, setOpenAdd] = useState(false);
+  const [openKonfirmasiTrx, setOpenKonfirmasiTrx] = useState(false);
   const [filter, setFilter] = useState({
     keyword: "",
     page: 1,
@@ -93,7 +98,7 @@ export default function PageRegistrationEvent() {
   const [selectedEvent, setSelectedEvent] = useState<OptionType | null>(
     defaultEventId
       ? { value: defaultEventId, label: defaultEventName || defaultEventId }
-      : null
+      : null,
   );
   const [selectedEventCategory, setSelectedEventCategory] =
     useState<OptionType | null>(
@@ -102,7 +107,7 @@ export default function PageRegistrationEvent() {
             value: defaultEventCategoryId,
             label: defaultEventCategoryName || defaultEventCategoryId,
           }
-        : null
+        : null,
     );
 
   const { data: categoryListData } = useGetAllEventCategory({
@@ -194,17 +199,27 @@ export default function PageRegistrationEvent() {
 
   return (
     <Box px={20} py={10}>
-      <Group mb="md">
+      <Flex mb="md" justify="space-between" align="center" wrap="wrap" gap="sm">
+        <Group gap="xs">
+          <Button
+            variant="filled"
+            color="primary"
+            size="xs"
+            onClick={() => navigate(-1)}
+          >
+            <TiArrowBack />
+          </Button>
+          <Text fw={600}>Pendaftaran Event</Text>
+        </Group>
         <Button
-          variant="filled"
+          variant="light"
           color="primary"
-          size="xs"
-          onClick={() => navigate(-1)}
+          size="sm"
+          onClick={() => setOpenKonfirmasiTrx(true)}
         >
-          <TiArrowBack />
+          Konfirmasi Transaksi
         </Button>
-        <Text fw={600}>Pendaftaran Event</Text>
-      </Group>
+      </Flex>
       <Flex
         display="flex"
         direction={{ base: "column", md: "row" }}
@@ -292,6 +307,7 @@ export default function PageRegistrationEvent() {
         <Table striped>
           <Table.Thead>
             <Table.Tr>
+              <Table.Th>Kode Trx</Table.Th>
               <Table.Th>Nama</Table.Th>
               <Table.Th>Telepon</Table.Th>
               <Table.Th>Kategori Event - Event</Table.Th>
@@ -308,6 +324,30 @@ export default function PageRegistrationEvent() {
               registrations.length > 0 &&
               registrations.map((row: typeDataRegistrationEvent) => (
                 <Table.Tr key={row.id}>
+                  <Table.Td>
+                    <Group gap="xs" wrap="nowrap">
+                      <Text size="sm">{row.trx_code ?? "-"}</Text>
+                      {row.trx_code && (
+                        <Tooltip label="Salin">
+                          <ActionIcon
+                            variant="subtle"
+                            size="sm"
+                            color="gray"
+                            onClick={() => {
+                              navigator.clipboard.writeText(row.trx_code ?? "");
+                              notifications.show({
+                                title: "Disalin",
+                                message: "Kode transaksi disalin ke clipboard",
+                                color: "green",
+                              });
+                            }}
+                          >
+                            <MdContentCopy size={16} />
+                          </ActionIcon>
+                        </Tooltip>
+                      )}
+                    </Group>
+                  </Table.Td>
                   <Table.Td>
                     <Text size="sm">{row.name}</Text>
                   </Table.Td>
@@ -415,14 +455,14 @@ export default function PageRegistrationEvent() {
               ))}
             {isSuccess && registrations.length === 0 && (
               <Table.Tr>
-                <Table.Td colSpan={9} align="center" height={50}>
+                <Table.Td colSpan={10} align="center" height={50}>
                   Tidak ada data ditemukan
                 </Table.Td>
               </Table.Tr>
             )}
             {isLoading && (
               <Table.Tr>
-                <Table.Td colSpan={9} align="center" height={50}>
+                <Table.Td colSpan={10} align="center" height={50}>
                   Loading...
                 </Table.Td>
               </Table.Tr>
@@ -491,6 +531,13 @@ export default function PageRegistrationEvent() {
         label="Yakin ingin menghapus pendaftaran event ini?"
         isDeleting={isPendingDelete}
         isSubmitDisabled={false}
+      />
+
+      <ModalUpdateStatusByTrx
+        open={openKonfirmasiTrx}
+        onClose={() => setOpenKonfirmasiTrx(false)}
+        onSuccess={() => refetch()}
+        trxCode={null}
       />
     </Box>
   );

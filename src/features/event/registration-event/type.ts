@@ -26,6 +26,7 @@ export type typeDataRegistrationEventEvent = {
 
 export type typeDataRegistrationEvent = {
   id: string;
+  trx_code?: string | null;
   event_category_id?: string;
   name: string;
   phone: string;
@@ -82,4 +83,16 @@ export type typeDataReregisterRegistrationEventPayload = {
   bird_name?: string;
   address?: string;
   position?: number;
+};
+
+/** Payload PATCH /api/registration-event/trx/:trxCode */
+export type typeDataUpdateStatusByTrxPayload = {
+  status: "PENDING" | "REJECTED" | "PAID" | "EXPIRED";
+};
+
+/** Response PATCH /api/registration-event/trx/:trxCode */
+export type typeDataUpdateStatusByTrxResponse = {
+  status: number;
+  message: string;
+  data: { registrations: typeDataRegistrationEvent[] };
 };
