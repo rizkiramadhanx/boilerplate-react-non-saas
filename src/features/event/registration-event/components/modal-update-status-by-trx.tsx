@@ -76,9 +76,11 @@ export default function ModalUpdateStatusByTrx({
           onSuccess();
           onClose();
         },
-        onError: (err: { response?: { data?: { message?: string } } }) => {
+        onError: (err: Error) => {
+          const axiosMessage = (err as { response?: { data?: { message?: string } } })
+            ?.response?.data?.message;
           const msg =
-            err?.response?.data?.message ?? "Gagal mengubah status transaksi";
+            axiosMessage ?? err.message ?? "Gagal mengubah status transaksi";
           notifications.show({
             title: "Error",
             message: msg,
