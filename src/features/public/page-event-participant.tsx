@@ -2,6 +2,7 @@ import useGetParticipantsByEventCategoryPublic from "@/features/public/hooks/use
 import type { Participant } from "@/features/event/event-participant/type";
 import { Box, Table, Text } from "@mantine/core";
 import { useParams } from "react-router";
+import day from "@/libs/dayjs";
 
 export default function PageEventParticipant() {
   const { id: eventCategoryId } = useParams<{ id: string }>();
@@ -12,17 +13,20 @@ export default function PageEventParticipant() {
   const participants: Participant[] = eventData?.list ?? [];
 
   return (
-    <Box p="md" maw={1200} mx="auto">
-      <Text fw={600} size="lg" mb="md">
-        Daftar Peserta
-      </Text>
+    <Box maw={1200} mx="auto">
       {eventData && (
-        <Box mb="md" p="sm" style={{ border: "1px solid var(--mantine-color-default-border)" }}>
-          <Text size="sm" c="dimmed">
-            {eventData.name_event} · {eventData.name_event_category}
+        <Box
+          p="sm"
+          style={{
+            textAlign: "center",
+          }}
+        >
+          <Text size="xl" fw={700}>
+            {eventData.name_event} - {eventData.name_event_category}
           </Text>
-          <Text size="sm" mt={4}>
-            {eventData.date} · {eventData.address}
+          <Text size="md" mt={4}>
+            {day(eventData?.date).format("DD MMMM YYYY")} di{" "}
+            {eventData?.address}
           </Text>
         </Box>
       )}

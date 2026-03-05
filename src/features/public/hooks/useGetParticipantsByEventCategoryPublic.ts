@@ -6,6 +6,7 @@ export default function useGetParticipantsByEventCategoryPublic(
   eventCategoryId: string | undefined,
 ) {
   return useQuery({
+    refetchInterval: 10000,
     queryKey: ["participant", "event-category-public", eventCategoryId],
     queryFn: async () => {
       const response =
