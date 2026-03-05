@@ -2,8 +2,11 @@ import ReactAsyncSelect, {
   OptionType,
 } from "@/components/form/ReactAsyncSelect";
 import type { typeDataEventListResponse } from "@/features/event/type";
+import ModalDeleteConfirmation from "@/components/moleculs/modal/modal-delete-confirmation";
 import ModalListAssessment from "@/features/event/assessment/components/modal-list-assessment";
+import ModalEditParticipant from "@/features/event/event-participant/components/modal-edit-participant";
 import useGetParticipantsByEvent from "@/features/event/event-participant/hooks/useGetParticipantsByEvent";
+import useMutateDeleteParticipant from "@/features/event/event-participant/hooks/useMutateDeleteParticipant";
 import type {
   Participant,
   ParticipantsByEventGroup,
@@ -11,6 +14,7 @@ import type {
 import { axiosInstanceAPI } from "@/libs/axios";
 import dayjs from "@/libs/dayjs";
 import useFilterEventStore from "@/store/filter-event";
+import { notifications } from "@mantine/notifications";
 import { Box, Button, Group, Table, Text } from "@mantine/core";
 import { Fragment, useState } from "react";
 import { TiArrowBack } from "react-icons/ti";
@@ -49,10 +53,40 @@ export default function PageParticipant() {
     name: string;
   } | null>(null);
 
-  const { data, isLoading, isSuccess } = useGetParticipantsByEvent(
+  const { data, isLoading, isSuccess, refetch } = useGetParticipantsByEvent(
     selectedEvent?.value,
   );
   const groups: ParticipantsByEventGroup[] = data?.data ?? [];
+
+  const [participantToDelete, setParticipantToDelete] =
+    useState<Participant | null>(null);
+  const [participantToEdit, setParticipantToEdit] =
+    useState<Participant | null>(null);
+  const { mutate: deleteParticipant, isPending: isPendingDelete } =
+    useMutateDeleteParticipant();
+
+  const handleDeleteParticipant = () => {
+    if (!participantToDelete?.id) return;
+    deleteParticipant(participantToDelete.id, {
+      onSuccess: () => {
+        setParticipantToDelete(null);
+        refetch();
+        notifications.show({
+          title: "Sukses",
+          message: "Peserta berhasil dihapus",
+          color: "green",
+        });
+      },
+      onError: () => {
+        setParticipantToDelete(null);
+        notifications.show({
+          title: "Error",
+          message: "Gagal menghapus peserta",
+          color: "red",
+        });
+      },
+    });
+  };
 
   const toggleExpand = (index: number) => {
     setExpandedIndex((prev) => (prev === index ? null : index));
@@ -104,6 +138,7 @@ export default function PageParticipant() {
           <Table striped withTableBorder withColumnBorders>
             <Table.Thead>
               <Table.Tr bg="primary" c="white">
+                <Table.Th c="inherit">Ranking</Table.Th>
                 <Table.Th c="inherit">Kategori</Table.Th>
                 <Table.Th c="inherit">Nama</Table.Th>
                 <Table.Th c="inherit">Nama Burung</Table.Th>
@@ -116,12 +151,12 @@ export default function PageParticipant() {
             <Table.Tbody>
               {isLoading && (
                 <Table.Tr>
-                  <Table.Td colSpan={7}>Memuat...</Table.Td>
+                  <Table.Td colSpan={8}>Memuat...</Table.Td>
                 </Table.Tr>
               )}
               {isSuccess && groups.length === 0 && (
                 <Table.Tr>
-                  <Table.Td colSpan={7}>Tidak ada data peserta.</Table.Td>
+                  <Table.Td colSpan={8}>Tidak ada data peserta.</Table.Td>
                 </Table.Tr>
               )}
               {isSuccess &&
@@ -135,7 +170,7 @@ export default function PageParticipant() {
                       }}
                       onClick={() => group.data.length && toggleExpand(index)}
                     >
-                      <Table.Td colSpan={7} py="xs">
+                      <Table.Td colSpan={8} py="xs">
                         <Group gap="xs" wrap="nowrap">
                           <Button
                             color="primary"
@@ -181,6 +216,11 @@ export default function PageParticipant() {
                       group.data.map((p: Participant) => (
                         <Table.Tr key={p.id}>
                           <Table.Td>
+                            <Text size="sm">
+                              {p.ranking != null ? p.ranking : "-"}
+                            </Text>
+                          </Table.Td>
+                          <Table.Td>
                             <Text size="sm" lineClamp={2}>
                               {group.event_category.name}
                             </Text>
@@ -214,7 +254,30 @@ export default function PageParticipant() {
                                 : "-"}
                             </Text>
                           </Table.Td>
-                          <Table.Td>HH</Table.Td>
+                          <Table.Td>
+                            <Group gap="xs">
+                              <Button
+                                size="xs"
+                                color="blue"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setParticipantToEdit(p);
+                                }}
+                              >
+                                Edit
+                              </Button>
+                              <Button
+                                size="xs"
+                                color="red"
+                                onClick={(e) => {
+                                  e.stopPropagation();
+                                  setParticipantToDelete(p);
+                                }}
+                              >
+                                Hapus
+                              </Button>
+                            </Group>
+                          </Table.Td>
                         </Table.Tr>
                       ))}
                   </Fragment>
@@ -229,6 +292,22 @@ export default function PageParticipant() {
         onClose={() => setAssessmentCategory(null)}
         eventCategoryId={assessmentCategory?.id ?? null}
         eventCategoryName={assessmentCategory?.name ?? ""}
+      />
+
+      <ModalEditParticipant
+        open={participantToEdit !== null}
+        onClose={() => setParticipantToEdit(null)}
+        onSuccess={() => refetch()}
+        participant={participantToEdit}
+      />
+
+      <ModalDeleteConfirmation
+        open={participantToDelete !== null}
+        onClose={() => setParticipantToDelete(null)}
+        onSubmit={handleDeleteParticipant}
+        isDeleting={isPendingDelete}
+        isSubmitDisabled={false}
+        label={`Yakin ingin menghapus peserta "${participantToDelete?.name ?? ""}"?`}
       />
     </Box>
   );

@@ -98,6 +98,7 @@ export default function ModalEditRegistrationEvent({
   onSuccess,
   defaultValue,
   defaultEventOption = null,
+  defaultEventCategoryOption = null,
   eventCategories = [],
 }: {
   open: boolean;
@@ -105,6 +106,8 @@ export default function ModalEditRegistrationEvent({
   onSuccess: () => void;
   defaultValue: typeDataRegistrationEvent | null;
   defaultEventOption?: OptionType | null;
+  /** Opsi kategori event (dari row) agar default tampil benar di async-select. */
+  defaultEventCategoryOption?: OptionType | null;
   eventCategories?: { id: string; name: string }[];
 }) {
   const {
@@ -151,12 +154,14 @@ export default function ModalEditRegistrationEvent({
         resolvedEventId && resolvedEventName
           ? { value: resolvedEventId, label: resolvedEventName }
           : defaultEventOption ?? null;
-      const eventCategoryOption = resolvedCategoryId
-        ? {
-            value: resolvedCategoryId,
-            label: getCategoryLabel(resolvedCategoryId),
-          }
-        : null;
+      const eventCategoryOption =
+        defaultEventCategoryOption ??
+        (resolvedCategoryId
+          ? {
+              value: resolvedCategoryId,
+              label: getCategoryLabel(resolvedCategoryId),
+            }
+          : null);
       reset({
         eventOption: eventOptionFromData,
         eventCategoryOption,
@@ -169,6 +174,7 @@ export default function ModalEditRegistrationEvent({
     open,
     defaultValue,
     defaultEventOption,
+    defaultEventCategoryOption,
     resolvedCategoryId,
     resolvedEventId,
     resolvedEventName,
@@ -217,9 +223,9 @@ export default function ModalEditRegistrationEvent({
   };
 
   const defaultCategoryOptionForSelect: OptionType[] =
-    open && resolvedCategoryId
+    open && (defaultEventCategoryOption || resolvedCategoryId)
       ? [
-          {
+          defaultEventCategoryOption ?? {
             value: resolvedCategoryId,
             label: getCategoryLabel(resolvedCategoryId),
           },

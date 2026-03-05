@@ -508,6 +508,14 @@ export default function PageRegistrationEvent() {
         onSuccess={onSuccessEdit}
         defaultValue={registrationToEdit}
         defaultEventOption={selectedEvent}
+        defaultEventCategoryOption={
+          registrationToEdit?.event_category
+            ? {
+                value: registrationToEdit.event_category.id,
+                label: registrationToEdit.event_category.name,
+              }
+            : null
+        }
         eventCategories={categories.map((c) => ({ id: c.id, name: c.name }))}
       />
 

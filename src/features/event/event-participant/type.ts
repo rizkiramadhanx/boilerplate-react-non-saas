@@ -9,7 +9,8 @@ export type Participant = {
   name: string;
   bird_name: string;
   address: string;
-  position: number;
+  position: number | null;
+  ranking?: number | null;
   created_at: string;
   updated_at: string;
   event_category?: ParticipantEventCategory;
@@ -39,5 +40,6 @@ export type ParticipantUpdatePayload = {
   name?: string;
   bird_name?: string;
   address?: string;
-  position?: number;
+  position?: number | null;
+  ranking?: number | null;
 };
