@@ -144,6 +144,8 @@ export default function PageParticipant() {
                 <Table.Th c="inherit">Nama Burung</Table.Th>
                 <Table.Th c="inherit">Alamat</Table.Th>
                 <Table.Th c="inherit">No. Gantangan</Table.Th>
+                <Table.Th c="inherit">Score</Table.Th>
+
                 <Table.Th c="inherit">Dibuat</Table.Th>
                 <Table.Th c="inherit">Aksi</Table.Th>
               </Table.Tr>
@@ -246,6 +248,9 @@ export default function PageParticipant() {
                             </Text>
                           </Table.Td>
                           <Table.Td>
+                            <Text size="sm">{p.score || "-"}</Text>
+                          </Table.Td>
+                          <Table.Td>
                             <Text size="sm">
                               {p.created_at
                                 ? dayjs(p.created_at).format(
@@ -254,6 +259,7 @@ export default function PageParticipant() {
                                 : "-"}
                             </Text>
                           </Table.Td>
+
                           <Table.Td>
                             <Group gap="xs">
                               <Button
@@ -292,6 +298,7 @@ export default function PageParticipant() {
         onClose={() => setAssessmentCategory(null)}
         eventCategoryId={assessmentCategory?.id ?? null}
         eventCategoryName={assessmentCategory?.name ?? ""}
+        onSuccess={() => refetch()}
       />
 
       <ModalEditParticipant

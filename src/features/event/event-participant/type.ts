@@ -9,6 +9,7 @@ export type Participant = {
   name: string;
   bird_name: string;
   address: string;
+  score: number;
   position: number | null;
   ranking?: number | null;
   created_at: string;

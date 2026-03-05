@@ -22,6 +22,8 @@ type ModalListAssessmentProps = {
   onClose: () => void;
   eventCategoryId: string | null;
   eventCategoryName: string;
+  /** Dipanggil setelah Process Ranking sukses (untuk refetch data parent, e.g. peserta). */
+  onSuccess?: () => void;
 };
 
 export default function ModalListAssessment({
@@ -29,6 +31,7 @@ export default function ModalListAssessment({
   onClose,
   eventCategoryId,
   eventCategoryName,
+  onSuccess,
 }: ModalListAssessmentProps) {
   const [openForm, setOpenForm] = useState(false);
   const [editing, setEditing] = useState<Assessment | null>(null);
@@ -141,6 +144,7 @@ export default function ModalListAssessment({
           color: "green",
         });
         refetch();
+        onSuccess?.();
       },
       onError: (err: Error) => {
         const msg = (err as { response?: { data?: { message?: string } } })?.response?.data?.message ?? err.message ?? "Gagal memproses ranking";
