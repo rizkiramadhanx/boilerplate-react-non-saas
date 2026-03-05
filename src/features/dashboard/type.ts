@@ -28,3 +28,14 @@ export type DashboardRegistrationsResponse = {
     total: number;
   };
 };
+
+export type DashboardSummaryResponse = {
+  message: string;
+  code: number;
+  status: string;
+  data: {
+    tiket_terjual: number;
+    jumlah_event: number;
+    sum_pendapatan: number;
+  };
+};
