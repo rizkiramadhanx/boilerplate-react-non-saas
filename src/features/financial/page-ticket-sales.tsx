@@ -49,6 +49,9 @@ export default function PageTicketSales() {
   );
   const payload = data?.data;
   const groups = payload?.event_category ?? [];
+  const sumTicket = payload?.sum_ticket ?? 0;
+  const sumPrice = payload?.sum_price ?? 0;
+  const sumEventCategory = payload?.sum_event_category ?? 0;
 
   const toggleExpand = (index: number) => {
     setExpandedIndex((prev) => (prev === index ? null : index));
@@ -102,6 +105,32 @@ export default function PageTicketSales() {
         <Text size="sm" c="dimmed">
           Pilih event untuk melihat penjualan tiket per kategori.
         </Text>
+      )}
+
+      {selectedEvent?.value && isSuccess && (
+        <Group mb="md" gap="sm">
+          <Box
+            p="sm"
+            style={{ border: "1px solid var(--mantine-color-gray-3)", borderRadius: 8, minWidth: 160 }}
+          >
+            <Text size="xs" c="dimmed">Total Tiket Terjual</Text>
+            <Text fw={700} size="lg">{sumTicket}</Text>
+          </Box>
+          <Box
+            p="sm"
+            style={{ border: "1px solid var(--mantine-color-gray-3)", borderRadius: 8, minWidth: 160 }}
+          >
+            <Text size="xs" c="dimmed">Total Pendapatan</Text>
+            <Text fw={700} size="lg">{currencyRupiah(sumPrice)}</Text>
+          </Box>
+          <Box
+            p="sm"
+            style={{ border: "1px solid var(--mantine-color-gray-3)", borderRadius: 8, minWidth: 160 }}
+          >
+            <Text size="xs" c="dimmed">Jumlah Kategori</Text>
+            <Text fw={700} size="lg">{sumEventCategory}</Text>
+          </Box>
+        </Group>
       )}
 
       {selectedEvent?.value && (

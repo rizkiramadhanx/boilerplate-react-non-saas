@@ -37,6 +37,9 @@ export type FinancialByEventResponse = {
   status: string;
   data: {
     event: { id: string; name: string };
+    sum_ticket: number;
+    sum_price: number;
+    sum_event_category: number;
     event_category: FinancialEventCategoryGroup[];
   };
 };
