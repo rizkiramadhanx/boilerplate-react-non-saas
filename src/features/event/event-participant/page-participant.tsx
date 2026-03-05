@@ -230,6 +230,17 @@ export default function PageParticipant() {
                             >
                               Tampilan Publik
                             </Button>
+                            <Button
+                              size="xs"
+                              color="gray"
+                              variant="light"
+                              component={Link}
+                              to={`${ROUTES.Public.ParticipantWinner}/${group.event_category.id}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Rekap Pemenang
+                            </Button>
                           </Group>
                         </Flex>
                       </Table.Td>

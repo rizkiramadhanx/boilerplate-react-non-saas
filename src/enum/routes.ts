@@ -37,5 +37,6 @@ export const ROUTES = {
   },
   Public: {
     Participant: "/public/participant",
+    ParticipantWinner: "/public/participant-winner",
   },
 };

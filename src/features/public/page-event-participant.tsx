@@ -25,7 +25,7 @@ export default function PageEventParticipant() {
             {eventData.name_event} - {eventData.name_event_category}
           </Text>
           <Text size="md" mt={4}>
-            {day(eventData?.date).format("DD MMMM YYYY")} di{" "}
+            {day(eventData?.date).format("dddd, DD MMMM YYYY")} di{" "}
             {eventData?.address}
           </Text>
         </Box>
