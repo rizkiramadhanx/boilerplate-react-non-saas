@@ -20,6 +20,12 @@ export type RekapAjuanJuriItem = {
   pengajuan_nominasi: number[];
 };
 
+/** Item rekap point */
+export type RekapPointItem = {
+  point: number;
+  position: number[];
+};
+
 /** Response GET /api/cms/participant/event-category-winner/:id (public) */
 export type EventCategoryWinnerResponse = {
   message: string;
@@ -31,6 +37,7 @@ export type EventCategoryWinnerResponse = {
     date: string;
     address: string;
     rekap_ajuan_juri: RekapAjuanJuriItem[];
+    recap_point: RekapPointItem[];
     list: Participant[];
   };
 };
