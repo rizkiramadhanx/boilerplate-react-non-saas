@@ -2,6 +2,7 @@ import ReactAsyncSelect, {
   OptionType,
 } from "@/components/form/ReactAsyncSelect";
 import type { typeDataEventListResponse } from "@/features/event/type";
+import ModalListAssessment from "@/features/event/assessment/components/modal-list-assessment";
 import useGetParticipantsByEvent from "@/features/event/event-participant/hooks/useGetParticipantsByEvent";
 import type {
   Participant,
@@ -43,6 +44,10 @@ export default function PageParticipant() {
       : null,
   );
   const [expandedIndex, setExpandedIndex] = useState<number | null>(null);
+  const [assessmentCategory, setAssessmentCategory] = useState<{
+    id: string;
+    name: string;
+  } | null>(null);
 
   const { data, isLoading, isSuccess } = useGetParticipantsByEvent(
     selectedEvent?.value,
@@ -155,6 +160,20 @@ export default function PageParticipant() {
                           <Text size="sm" c="dimmed">
                             ({group.data.length} peserta)
                           </Text>
+                          <Button
+                            size="xs"
+                            color="primary"
+                            variant="light"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              setAssessmentCategory({
+                                id: group.event_category.id,
+                                name: group.event_category.name,
+                              });
+                            }}
+                          >
+                            Penilaian
+                          </Button>
                         </Group>
                       </Table.Td>
                     </Table.Tr>
@@ -204,6 +223,13 @@ export default function PageParticipant() {
           </Table>
         </Table.ScrollContainer>
       )}
+
+      <ModalListAssessment
+        open={assessmentCategory !== null}
+        onClose={() => setAssessmentCategory(null)}
+        eventCategoryId={assessmentCategory?.id ?? null}
+        eventCategoryName={assessmentCategory?.name ?? ""}
+      />
     </Box>
   );
 }
