@@ -6,10 +6,12 @@ import FinancialRoutes from "@/routes/financial";
 import LogRoutes from "@/routes/log";
 import { BrowserRouter, useRoutes } from "react-router";
 import MasterDataRoutes from "@/routes/master-data";
+import PublicRoutes from "@/routes/public";
 
 function AllRoutes() {
   const routes = useRoutes([
     ...AuthenticationRoutes,
+    ...PublicRoutes,
     ...DashboardRoutes,
     ...MasterDataRoutes,
     ...EventRoutes,

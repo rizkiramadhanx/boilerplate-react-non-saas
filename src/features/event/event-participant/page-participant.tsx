@@ -15,11 +15,12 @@ import { axiosInstanceAPI } from "@/libs/axios";
 import dayjs from "@/libs/dayjs";
 import useFilterEventStore from "@/store/filter-event";
 import { notifications } from "@mantine/notifications";
-import { Box, Button, Group, Table, Text } from "@mantine/core";
+import { Box, Button, Flex, Group, Table, Text } from "@mantine/core";
 import { Fragment, useState } from "react";
 import { TiArrowBack } from "react-icons/ti";
-import { useNavigate } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { MdExpandLess, MdExpandMore } from "react-icons/md";
+import { ROUTES } from "@/enum/routes";
 
 const loadEventOptions = async (inputValue: string): Promise<OptionType[]> => {
   const response = await axiosInstanceAPI.request<typeDataEventListResponse>({
@@ -172,45 +173,65 @@ export default function PageParticipant() {
                       onClick={() => group.data.length && toggleExpand(index)}
                     >
                       <Table.Td colSpan={9} py="xs">
-                        <Group gap="xs" wrap="nowrap">
-                          <Button
-                            color="primary"
-                            variant="subtle"
-                            size="xs"
-                            p={4}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleExpand(index);
-                            }}
-                            disabled={group.data.length === 0}
-                          >
-                            {expandedIndex === index ? (
-                              <MdExpandLess size={20} />
-                            ) : (
-                              <MdExpandMore size={20} />
-                            )}
-                          </Button>
-                          <Text size="sm" fw={500}>
-                            {group.event_category.name}
-                          </Text>
-                          <Text size="sm" c="dimmed">
-                            ({group.data.length} peserta)
-                          </Text>
-                          <Button
-                            size="xs"
-                            color="primary"
-                            variant="light"
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              setAssessmentCategory({
-                                id: group.event_category.id,
-                                name: group.event_category.name,
-                              });
-                            }}
-                          >
-                            Penilaian
-                          </Button>
-                        </Group>
+                        <Flex
+                          gap="xs"
+                          wrap="nowrap"
+                          justify="space-between"
+                          align="center"
+                        >
+                          <Group gap="xs" wrap="nowrap">
+                            <Button
+                              color="primary"
+                              variant="subtle"
+                              size="xs"
+                              p={4}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleExpand(index);
+                              }}
+                              disabled={group.data.length === 0}
+                            >
+                              {expandedIndex === index ? (
+                                <MdExpandLess size={20} />
+                              ) : (
+                                <MdExpandMore size={20} />
+                              )}
+                            </Button>
+                            <Text size="sm" fw={500}>
+                              {group.event_category.name}
+                            </Text>
+                            <Text size="sm" c="dimmed">
+                              ({group.data.length} peserta)
+                            </Text>
+                          </Group>
+                          <Group gap="xs" wrap="nowrap" onClick={(e) => e.stopPropagation()}>
+                            <Button
+                              size="xs"
+                              color="primary"
+                              variant="light"
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                setAssessmentCategory({
+                                  id: group.event_category.id,
+                                  name: group.event_category.name,
+                                });
+                              }}
+                            >
+                              Penilaian
+                            </Button>
+                            <Button
+                              size="xs"
+                              color="gray"
+                              variant="light"
+                              component={Link}
+                              to={`${ROUTES.Public.Participant}/${group.event_category.id}`}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                            >
+                              Tampilan Publik
+                            </Button>
+                          </Group>
+                        </Flex>
                       </Table.Td>
                     </Table.Tr>
                     {expandedIndex === index &&

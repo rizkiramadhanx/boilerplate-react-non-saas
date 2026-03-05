@@ -35,4 +35,7 @@ export const ROUTES = {
       View: "/menu/child-menu",
     },
   },
+  Public: {
+    Participant: "/public/participant",
+  },
 };
