@@ -145,7 +145,6 @@ export default function PageParticipant() {
                 <Table.Th c="inherit">Alamat</Table.Th>
                 <Table.Th c="inherit">No. Gantangan</Table.Th>
                 <Table.Th c="inherit">Score</Table.Th>
-
                 <Table.Th c="inherit">Dibuat</Table.Th>
                 <Table.Th c="inherit">Aksi</Table.Th>
               </Table.Tr>
@@ -153,12 +152,12 @@ export default function PageParticipant() {
             <Table.Tbody>
               {isLoading && (
                 <Table.Tr>
-                  <Table.Td colSpan={8}>Memuat...</Table.Td>
+                  <Table.Td colSpan={9}>Memuat...</Table.Td>
                 </Table.Tr>
               )}
               {isSuccess && groups.length === 0 && (
                 <Table.Tr>
-                  <Table.Td colSpan={8}>Tidak ada data peserta.</Table.Td>
+                  <Table.Td colSpan={9}>Tidak ada data peserta.</Table.Td>
                 </Table.Tr>
               )}
               {isSuccess &&
@@ -172,7 +171,7 @@ export default function PageParticipant() {
                       }}
                       onClick={() => group.data.length && toggleExpand(index)}
                     >
-                      <Table.Td colSpan={8} py="xs">
+                      <Table.Td colSpan={9} py="xs">
                         <Group gap="xs" wrap="nowrap">
                           <Button
                             color="primary"

@@ -195,7 +195,7 @@ export default function ModalReregisterRegistrationEvent({
                 display: "block",
               }}
             >
-              Posisi
+              No Gantangan
             </label>
             <NumberInput
               placeholder="Kosongkan jika tidak diisi"
