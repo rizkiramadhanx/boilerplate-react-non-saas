@@ -170,30 +170,43 @@ export default function PageTicketSales() {
                       onClick={() => group.data.length && toggleExpand(index)}
                     >
                       <Table.Td colSpan={5} py="xs">
-                        <Group gap="xs" wrap="nowrap">
-                          <Button
-                            color="primary"
-                            variant="subtle"
-                            size="xs"
-                            p={4}
-                            onClick={(e) => {
-                              e.stopPropagation();
-                              toggleExpand(index);
-                            }}
-                            disabled={group.data.length === 0}
-                          >
-                            {expandedIndex === index ? (
-                              <MdExpandLess size={20} />
-                            ) : (
-                              <MdExpandMore size={20} />
-                            )}
-                          </Button>
-                          <Text size="sm" fw={500}>
-                            {group.event_category.name}
-                          </Text>
-                          <Text size="sm" c="dimmed">
-                            ({group.data.length} transaksi)
-                          </Text>
+                        <Group gap="xs" wrap="wrap" justify="space-between">
+                          <Group gap="xs" wrap="nowrap">
+                            <Button
+                              color="primary"
+                              variant="subtle"
+                              size="xs"
+                              p={4}
+                              onClick={(e) => {
+                                e.stopPropagation();
+                                toggleExpand(index);
+                              }}
+                              disabled={group.data.length === 0}
+                            >
+                              {expandedIndex === index ? (
+                                <MdExpandLess size={20} />
+                              ) : (
+                                <MdExpandMore size={20} />
+                              )}
+                            </Button>
+                            <Text size="sm" fw={500}>
+                              {group.event_category.name}
+                            </Text>
+                          </Group>
+                          <Group gap="md" wrap="nowrap">
+                            <Box>
+                              <Text size="xs" c="dimmed">Peserta</Text>
+                              <Text size="sm" fw={600}>{group.data.length}</Text>
+                            </Box>
+                            <Box>
+                              <Text size="xs" c="dimmed">Pendapatan</Text>
+                              <Text size="sm" fw={600}>
+                                {currencyRupiah(
+                                  group.data.reduce((acc, r) => acc + (r.price ?? 0), 0)
+                                )}
+                              </Text>
+                            </Box>
+                          </Group>
                         </Group>
                       </Table.Td>
                     </Table.Tr>
