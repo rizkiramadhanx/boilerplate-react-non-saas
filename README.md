@@ -71,10 +71,12 @@ npm run preview
 - **Development:** salin `.env.example` ke `.env.dev` dan sesuaikan nilainya (termasuk `APP_PORT`)
 - **Production:** salin `.env.example` ke `.env` dan sesuaikan nilainya (termasuk `APP_PORT`)
 
-### Development (hot-reload)
+> **Catatan:** Variabel `VITE_*` di-bake saat build time. Gunakan flag `--env-file` agar Docker Compose membaca file env yang benar untuk interpolasi build args.
+
+### Development
 
 ```bash
-docker compose -f docker-compose.dev.yml up
+docker compose --env-file .env.dev -f docker-compose.dev.yml up --build
 ```
 
 App berjalan di port yang diset via `APP_PORT` di `.env.dev` (default: `5173`).
@@ -82,7 +84,7 @@ App berjalan di port yang diset via `APP_PORT` di `.env.dev` (default: `5173`).
 ### Production
 
 ```bash
-docker compose up -d
+docker compose --env-file .env up --build -d
 ```
 
 App berjalan di port yang diset via `APP_PORT` di `.env` (default: `3002`).
