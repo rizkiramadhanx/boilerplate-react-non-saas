@@ -57,7 +57,7 @@ export default function Login() {
             color: "green",
           });
 
-          router("/dashboard", { replace: true });
+          router("/master-data/user", { replace: true });
         },
         onError: (e) => {
           console.log(e);
