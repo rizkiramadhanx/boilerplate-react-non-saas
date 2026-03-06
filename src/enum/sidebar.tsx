@@ -4,7 +4,9 @@ import { ReactNode } from "react";
 import { BiUser } from "react-icons/bi";
 import { FaDatabase } from "react-icons/fa";
 import { HiShieldCheck } from "react-icons/hi";
-import { MdHistory } from "react-icons/md";
+import { MdHistory, MdCategory } from "react-icons/md";
+import { GiGoldBar } from "react-icons/gi";
+import { BsBuildingsFill } from "react-icons/bs";
 
 export type SidebarMenuChild = {
   title: string;
@@ -38,6 +40,24 @@ const SidebarMenu: SidebarMenuItem[] = [
         icon: <HiShieldCheck />,
         path: ROUTES.MasterData.Role.View,
         modules: [MODULE_LIST.MasterData.Role.Read],
+      },
+      {
+        title: "Item",
+        icon: <GiGoldBar />,
+        path: ROUTES.MasterData.Item.View,
+        modules: [MODULE_LIST.MasterData.Item.Read],
+      },
+      {
+        title: "Kategori",
+        icon: <MdCategory />,
+        path: ROUTES.MasterData.Category.View,
+        modules: [MODULE_LIST.MasterData.Category.Read],
+      },
+      {
+        title: "Brand",
+        icon: <BsBuildingsFill />,
+        path: ROUTES.MasterData.Brand.View,
+        modules: [MODULE_LIST.MasterData.Brand.Read],
       },
     ],
   },
