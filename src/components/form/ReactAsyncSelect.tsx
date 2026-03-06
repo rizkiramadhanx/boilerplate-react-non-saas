@@ -8,7 +8,7 @@ import {
   ActionMeta,
 } from "react-select";
 
-// Type definitions for options
+// Type definitions for options halo
 export type OptionType = { value: string; label: string };
 
 export interface ReactAsyncSelectProps {
@@ -16,7 +16,7 @@ export interface ReactAsyncSelectProps {
   value?: OptionType | readonly OptionType[] | null;
   onChange?: (
     value: MultiValue<OptionType> | SingleValue<OptionType>,
-    actionMeta: ActionMeta<OptionType>
+    actionMeta: ActionMeta<OptionType>,
   ) => void;
   onBlur?: () => void;
   defaultOptions?: boolean | OptionType[];
@@ -69,7 +69,7 @@ export const ReactAsyncSelect = forwardRef<any, ReactAsyncSelectProps>(
           }
         }, debounceTimeout);
       },
-      [loadOptions, debounceTimeout]
+      [loadOptions, debounceTimeout],
     );
 
     // Cleanup timeout on unmount
@@ -92,10 +92,10 @@ export const ReactAsyncSelect = forwardRef<any, ReactAsyncSelectProps>(
         borderColor: error
           ? theme.colors.red[6]
           : state.isFocused
-          ? primaryColor[6]
-          : isDarkMode
-          ? theme.colors.dark[4]
-          : theme.colors.primary[7],
+            ? primaryColor[6]
+            : isDarkMode
+              ? theme.colors.dark[4]
+              : theme.colors.primary[7],
         boxShadow: state.isFocused
           ? `0 0 0 1px ${primaryColor[6]}`
           : base.boxShadow,
@@ -103,10 +103,10 @@ export const ReactAsyncSelect = forwardRef<any, ReactAsyncSelectProps>(
           borderColor: error
             ? theme.colors.red[6]
             : state.isFocused
-            ? primaryColor[6]
-            : isDarkMode
-            ? theme.colors.dark[3]
-            : theme.colors.gray[5],
+              ? primaryColor[6]
+              : isDarkMode
+                ? theme.colors.dark[3]
+                : theme.colors.gray[5],
         },
         backgroundColor: isDarkMode ? theme.colors.dark[6] : theme.white,
         borderRadius: theme.radius.sm,
@@ -127,17 +127,17 @@ export const ReactAsyncSelect = forwardRef<any, ReactAsyncSelectProps>(
         backgroundColor: state.isSelected
           ? primaryColor[6]
           : state.isFocused
-          ? isDarkMode
-            ? theme.colors.dark[5]
-            : theme.colors.gray[0]
-          : isDarkMode
-          ? theme.colors.dark[6]
-          : theme.white,
+            ? isDarkMode
+              ? theme.colors.dark[5]
+              : theme.colors.gray[0]
+            : isDarkMode
+              ? theme.colors.dark[6]
+              : theme.white,
         color: state.isSelected
           ? theme.white
           : isDarkMode
-          ? theme.colors.dark[0]
-          : theme.black,
+            ? theme.colors.dark[0]
+            : theme.black,
         fontSize: theme.fontSizes.sm,
         padding: "8px 12px",
         cursor: "pointer",
@@ -252,7 +252,7 @@ export const ReactAsyncSelect = forwardRef<any, ReactAsyncSelectProps>(
         )}
       </div>
     );
-  }
+  },
 );
 
 export default ReactAsyncSelect;
