@@ -49,10 +49,10 @@ export default function Topbar() {
       <Box display="flex" sx={{ gap: 10, alignItems: "center" }}>
         <Box w={220} display={{ base: "none", md: "flex" }} sx={{ gap: 5 }}>
           <Text fw={800} c="orange" size="lg">
-            Gantangan
+            Kubik
           </Text>
           <Text fw={600} c="green" size="lg">
-            Wijaya
+            Gold
           </Text>
         </Box>
         <Box

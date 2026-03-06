@@ -1,4 +1,4 @@
-name: Check Gantangan Wijaya Build
+name: Check Kubik Gold Build
 
 on:
   pull_request:
