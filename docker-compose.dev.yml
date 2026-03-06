@@ -8,9 +8,9 @@ services:
     volumes:
       - .:/app
       - /app/node_modules
-    env_file: .env
+    env_file: .env.dev
     ports:
-      - "5173:5173"
+      - "${APP_PORT:-5173}:5173"
     environment:
       - NODE_ENV=development
     restart: unless-stopped

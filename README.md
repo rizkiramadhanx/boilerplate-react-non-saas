@@ -64,6 +64,31 @@ npm run preview
 
 ---
 
+## 🐳 Docker
+
+### Persiapan
+
+- **Development:** salin `.env.example` ke `.env.dev` dan sesuaikan nilainya (termasuk `APP_PORT`)
+- **Production:** salin `.env.example` ke `.env` dan sesuaikan nilainya (termasuk `APP_PORT`)
+
+### Development (hot-reload)
+
+```bash
+docker compose -f docker-compose.dev.yml up
+```
+
+App berjalan di port yang diset via `APP_PORT` di `.env.dev` (default: `5173`).
+
+### Production
+
+```bash
+docker compose up -d
+```
+
+App berjalan di port yang diset via `APP_PORT` di `.env` (default: `3002`).
+
+---
+
 ## 🗂️ Project Folder Structure
 
 ```

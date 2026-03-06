@@ -12,7 +12,7 @@ services:
         - VITE_PUBLIC_BACKEND_AUTH_URL=${VITE_PUBLIC_BACKEND_AUTH_URL:-https://dummyjson.com}
     env_file: .env
     ports:
-      - "3002:80"
+      - "${APP_PORT:-3002}:80"
     restart: unless-stopped
     environment:
       - NODE_ENV=production
