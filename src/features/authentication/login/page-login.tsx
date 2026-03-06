@@ -168,7 +168,7 @@ export default function Login() {
               disabled={!isValid || isSubmitting}
               loading={isSubmitting || isPending}
             >
-              Sign In
+              Login
             </Button>
           </form>
         </Box>

@@ -1,4 +1,4 @@
-name: Deploy to VPS
+name: Deploy to VPS (Production)
 
 on:
   push:
@@ -28,6 +28,27 @@ jobs:
         with:
           host: ${{ secrets.HOST }}
           username: ${{ secrets.USERNAME }}
-          port: ${{ secrets.PORT }}
+          port: ${{ secrets.PORT || 22 }}
           password: ${{ secrets.PASSWORD }}
-          script: cd /home/ubuntu/production/kubik-gold && git pull && sudo docker compose pull && sudo docker compose build && sudo docker compose up -d
+          script_timeout: 10m
+          script: |
+            set -e
+            cd /home/ubuntu/production/kubik-gold/kubik-gold-client || { echo "::error::Path tidak ditemukan: /home/ubuntu/production/kubik-gold/kubik-gold-client"; exit 1; }
+            git checkout main
+            git pull
+            sudo docker compose up -d --build
+            sleep 5
+            sudo docker compose ps
+            echo "--- Log app (10 baris terakhir) ---"
+            sudo docker compose logs --tail=10 app || true
+
+      - name: Show logs on failure
+        if: failure()
+        uses: appleboy/ssh-action@v1.0.3
+        with:
+          host: ${{ secrets.HOST }}
+          username: ${{ secrets.USERNAME }}
+          port: ${{ secrets.PORT || 22 }}
+          password: ${{ secrets.PASSWORD }}
+          script: |
+            cd /home/ubuntu/production/kubik-gold/kubik-gold-client 2>/dev/null && echo "=== docker compose ps ===" && sudo docker compose ps && echo "=== docker compose logs app (last 50) ===" && sudo docker compose logs --tail=50 app || echo "Tidak bisa ambil log (path salah atau docker belum jalan)."
